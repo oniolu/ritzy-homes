@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ritzy Homes Ltd — Sales · Lease · Hospitality · Management · Investment</title>
+<meta name="description" content="Ritzy Homes Ltd — Abuja FCT's premier real estate company. Sales, lease, hospitality, property management and investment services."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800;900&family=Lora:ital@0;1&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-contact">
+    <a href="tel:+2348138471773">📞 +234 813 847 1773</a>
+    <a href="mailto:info@ritzyhomesltd.com">✉ info@ritzyhomesltd.com</a>
+    <a href="#">📍 15, Oyi Crescent, Maitama, Abuja</a>
+  </div>
+  <div class="topbar-right">RC 1706261</div>
+</div>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a class="nav-logo" href="#">
+    <div class="logo-mark">
+      <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 13L13 4L23 13V22H17V16H9V22H3V13Z" fill="#C8920A"/>
+        <rect x="10" y="16" width="6" height="6" fill="white" opacity=".4"/>
+      </svg>
+    </div>
+    <div class="logo-text-wrap">
+      <span class="logo-main">Ritzy Homes</span>
+      <span class="logo-sub">Sales · Lease · Hospitality · Management · Investment</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#sales" class="active">Sales</a>
+    <a href="#lease">Lease</a>
+    <a href="#hospitality">Hospitality</a>
+    <a href="#management">Management</a>
+    <a href="#investment">Investment</a>
+    <a href="#agents">Our Agents</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-right">
+    <a href="tel:+2348138471773" class="nav-tel">📞 +234 813 847 1773</a>
+    <a href="#" class="btn-agent-login" onclick="openModal('login-modal');return false;">🔐 Agent Login</a>
+    <button class="btn-post" onclick="openModal('register-modal')">+ List Property</button>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <div class="mm-header">
+    <span style="font-family:'Montserrat',sans-serif;font-weight:900;font-size:1rem;color:var(--green)">Ritzy Homes Ltd</span>
+    <button class="mm-close" onclick="toggleMobileMenu()">✕</button>
+  </div>
+  <a href="#sales" onclick="toggleMobileMenu()">Sales</a>
+  <a href="#lease" onclick="toggleMobileMenu()">Lease</a>
+  <a href="#hospitality" onclick="toggleMobileMenu()">Hospitality</a>
+  <a href="#management" onclick="toggleMobileMenu()">Management</a>
+  <a href="#investment" onclick="toggleMobileMenu()">Investment</a>
+  <a href="#agents" onclick="toggleMobileMenu()">Our Agents</a>
+  <a href="#about" onclick="toggleMobileMenu()">About</a>
+  <a href="#contact" onclick="toggleMobileMenu()">Contact</a>
+  <div class="mm-contact">
+    <a href="tel:+2348138471773">📞 +234 813 847 1773</a>
+    <a href="mailto:info@ritzyhomesltd.com">✉ info@ritzyhomesltd.com</a>
+  </div>
+  <div class="mm-btns">
+    <button class="mm-btn" onclick="openModal('register-modal');toggleMobileMenu()">+ List a Property</button>
+    <button class="mm-btn-outline" onclick="openModal('login-modal');toggleMobileMenu()">🔐 Agent Login</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-dots"></div>
+  <svg class="hero-skyline" viewBox="0 0 1440 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <rect x="20" y="80" width="52" height="140" fill="white"/><rect x="25" y="60" width="42" height="22" fill="white"/><rect x="30" y="42" width="32" height="20" fill="white"/><rect x="38" y="26" width="16" height="18" fill="white"/><rect x="44" y="10" width="4" height="18" fill="white"/>
+    <rect x="82" y="105" width="40" height="115" fill="white"/><rect x="132" y="68" width="56" height="152" fill="white"/><rect x="136" y="50" width="48" height="20" fill="white"/><rect x="142" y="32" width="36" height="20" fill="white"/><rect x="150" y="16" width="20" height="18" fill="white"/>
+    <rect x="198" y="92" width="46" height="128" fill="white"/><rect x="254" y="62" width="60" height="158" fill="white"/><rect x="258" y="44" width="52" height="20" fill="white"/><rect x="264" y="26" width="40" height="20" fill="white"/>
+    <rect x="320" y="88" width="44" height="132" fill="white"/><rect x="374" y="54" width="58" height="166" fill="white"/><rect x="378" y="36" width="50" height="20" fill="white"/><rect x="442" y="80" width="42" height="140" fill="white"/>
+    <rect x="490" y="110" width="130" height="110" fill="white"/><rect x="505" y="90" width="100" height="22" fill="white"/><ellipse cx="555" cy="96" rx="58" ry="42" fill="white"/>
+    <rect x="487" y="38" width="14" height="110" fill="white"/><rect x="483" y="30" width="22" height="12" fill="white"/><rect x="492" y="16" width="4" height="16" fill="white"/>
+    <rect x="659" y="38" width="14" height="110" fill="white"/><rect x="655" y="30" width="22" height="12" fill="white"/><rect x="664" y="16" width="4" height="16" fill="white"/>
+    <ellipse cx="870" cy="130" rx="100" ry="65" fill="white"/><rect x="786" y="130" width="168" height="90" fill="white"/><rect x="810" y="104" width="120" height="36" fill="white"/>
+    <rect x="840" y="86" width="60" height="22" fill="white"/><rect x="862" y="66" width="16" height="22" fill="white"/><rect x="868" y="50" width="4" height="18" fill="white"/>
+    <rect x="680" y="95" width="110" height="125" fill="white"/><rect x="684" y="76" width="102" height="22" fill="white"/>
+    <rect x="952" y="95" width="110" height="125" fill="white"/><rect x="956" y="76" width="102" height="22" fill="white"/>
+    <rect x="1080" y="82" width="48" height="138" fill="white"/><rect x="1084" y="64" width="40" height="20" fill="white"/>
+    <rect x="1140" y="100" width="42" height="120" fill="white"/><rect x="1192" y="70" width="54" height="150" fill="white"/><rect x="1196" y="52" width="46" height="20" fill="white"/>
+    <rect x="1256" y="90" width="42" height="130" fill="white"/><rect x="1308" y="78" width="46" height="142" fill="white"/><rect x="1312" y="60" width="38" height="20" fill="white"/>
+    <rect x="1364" y="96" width="40" height="124" fill="white"/><rect x="1408" y="86" width="32" height="134" fill="white"/>
+    <rect x="0" y="217" width="1440" height="3" fill="white"/>
+  </svg>
+  <div class="hero-inner">
+    <div class="hero-pill">🏙 Abuja FCT's Premier Property Company</div>
+    <h1>Where Abuja<br>Finds <em>Premium</em> Property</h1>
+    <p class="hero-sub">Sales, lease, hospitality, management and investment — all under one trusted roof.<br>Verified listings across every FCT district. Transparent pricing. Honest homes.</p>
+    <div class="hero-services">
+      <span class="hs-tag">🏠 Sales</span><span class="hs-tag">🔑 Lease</span><span class="hs-tag">🏨 Hospitality</span><span class="hs-tag">⚙️ Management</span><span class="hs-tag">📈 Investment</span>
+    </div>
+    <div class="sbox">
+      <div class="stabs">
+        <button class="stab active" onclick="setTab(this)">🏠 Buy</button>
+        <button class="stab" onclick="setTab(this)">🔑 Rent</button>
+        <button class="stab" onclick="setTab(this)">📋 Lease</button>
+        <button class="stab" onclick="setTab(this)">🏨 Short Stay</button>
+        <button class="stab" onclick="setTab(this)">🌳 Land</button>
+        <button class="stab" onclick="setTab(this)">📈 Investment</button>
+      </div>
+      <div class="sfields">
+        <div class="sfg" style="flex:2;min-width:160px;"><label for="s-location">Area / District / Estate</label><input id="s-location" type="text" placeholder="e.g. Maitama, Wuse 2, Gwarinpa, Jabi…"></div>
+        <div class="sfg"><label for="s-type">Property Type</label><select id="s-type"><option value="">Any Type</option><option>Flat / Apartment</option><option>Detached House</option><option>Semi-Detached</option><option>Terraced Duplex</option><option>Bungalow</option><option>Townhouse</option><option>Short-Let / Serviced</option><option>Office Space</option><option>Land</option></select></div>
+        <div class="sfg"><label for="s-budget">Max Budget (₦)</label><select id="s-budget"><option value="">Any Budget</option><option>Up to ₦30M</option><option>Up to ₦80M</option><option>Up to ₦150M</option><option>Up to ₦300M</option><option>Above ₦300M</option></select></div>
+        <div class="sfg"><label for="s-beds">Bedrooms</label><select id="s-beds"><option value="">Any</option><option>Self Contain</option><option>1 Bedroom</option><option>2 Bedrooms</option><option>3 Bedrooms</option><option>4 Bedrooms</option><option>5+ Bedrooms</option></select></div>
+        <button class="sbtn" onclick="doSearch()">🔍 Search</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES STRIP -->
+<div class="services-strip">
+  <a class="srv" href="#sales"><span class="srv-icon">🏠</span><div class="srv-text"><span class="srv-name">Sales</span><span class="srv-desc">Buy or sell property in Abuja</span></div></a>
+  <a class="srv" href="#lease"><span class="srv-icon">🔑</span><div class="srv-text"><span class="srv-name">Lease</span><span class="srv-desc">Residential &amp; commercial lease</span></div></a>
+  <a class="srv" href="#hospitality"><span class="srv-icon">🏨</span><div class="srv-text"><span class="srv-name">Hospitality</span><span class="srv-desc">Short-let &amp; serviced apartments</span></div></a>
+  <a class="srv" href="#management"><span class="srv-icon">⚙️</span><div class="srv-text"><span class="srv-name">Management</span><span class="srv-desc">Full property management</span></div></a>
+  <a class="srv" href="#investment"><span class="srv-icon">📈</span><div class="srv-text"><span class="srv-name">Investment</span><span class="srv-desc">Real estate investment advisory</span></div></a>
+  <a class="srv" href="#portal"><span class="srv-icon">👤</span><div class="srv-text"><span class="srv-name">Agent Portal</span><span class="srv-desc">List, manage &amp; chat directly</span></div></a>
+</div>
+
+<!-- DISCLAIMER -->
+<div class="disclaimer">
+  <span class="disc-icon">ℹ️</span>
+  <p class="disc-text"><strong>Our commitment to you:</strong> All listing prices are exactly as declared by the property owner or their authorised Ritzy Homes agent — we never inflate or fabricate figures. Title documents (C of O, R of O, Deed of Assignment) are verified before any listing goes live. Report suspicious listings via the footer link — investigated within 24 hours.</p>
+</div>
+
+<!-- TRUST STRIP -->
+<div class="trust" role="list">
+  <div class="ti" role="listitem"><span class="ti-icon">🏙</span><div><div class="ti-num">FCT Only</div><div class="ti-label">We Focus Here</div></div></div>
+  <div class="ti" role="listitem"><span class="ti-icon">✅</span><div><div class="ti-num">Every Listing Verified</div><div class="ti-label">Before Going Live</div></div></div>
+  <div class="ti" role="listitem"><span class="ti-icon">📄</span><div><div class="ti-num">Title Docs Checked</div><div class="ti-label">C of O · R of O · DoA</div></div></div>
+  <div class="ti" role="listitem"><span class="ti-icon">🚫</span><div><div class="ti-num">No Fake Prices</div><div class="ti-label">What You See Is Real</div></div></div>
+  <div class="ti" role="listitem"><span class="ti-icon">🌟</span><div><div class="ti-num">CAC RC Number</div><div class="ti-label">RC 1706261</div></div></div>
+  <div class="ti" role="listitem"><span class="ti-icon">🏆</span><div><div class="ti-num">5 Core Services</div><div class="ti-label">Under One Roof</div></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     FEATURED LISTINGS — with 6-photo slider per card
+     ═══════════════════════════════════════════════════════ -->
+<section class="sec" id="sales">
+  <div class="sec-head">
+    <div><div class="sh-eyebrow">Featured Properties</div><div class="sh-title">Handpicked <span>Ritzy</span> Listings</div></div>
+    <a href="#browse" class="sec-link">View All Listings →</a>
+  </div>
+  <div class="pills">
+    <button class="pill active" onclick="filterPill(this,'all')">All</button>
+    <button class="pill" onclick="filterPill(this,'sale')">For Sale</button>
+    <button class="pill" onclick="filterPill(this,'rent')">For Rent</button>
+    <button class="pill" onclick="filterPill(this,'lease')">Lease</button>
+    <button class="pill" onclick="filterPill(this,'hosp')">Short-Let</button>
+    <button class="pill" onclick="filterPill(this,'invest')">Investment</button>
+  </div>
+
+  <div class="grid-3" id="featured-grid">
+
+    <!-- CARD 1 — Wide, For Sale -->
+    <div class="card wide" data-cat="sale" data-id="c1">
+      <div class="cimg">
+        <div class="prop-slider" id="ps-c1">
+          <div class="ps-track" id="pst-c1">
+            <div class="ps-slide active"><div class="ps-ph" style="height:280px;background:linear-gradient(135deg,#0A2916,#1A5C35);">🏛</div></div>
+            <div class="ps-slide"><div class="ps-ph" style="height:280px;background:linear-gradient(135deg,#0A2916,#1A5C35);">🛋</div></div>
+            <div class="ps-slide"><div class="ps-ph" style="height:280px;background:linear-gradient(135deg,#0A2916,#1A5C35);">🛏</div></div>
+            <div class="ps-slide"><div class="ps-ph" style="height:280px;background:linear-gradient(135deg,#0A2916,#1A5C35);">🏊</div></div>
+            <div class="ps-slide"><div class="ps-ph" style="height:280px;background:linear-gradient(135deg,#0A2916,#1A5C35);">🚗</div></div>
+            <div class="ps-slide"><div class="ps-ph" style="height:280px;background:linear-gradient(135deg,#0A2916,#1A5C35);">🌳</div></div>
+          </div>
+          <button class="ps-prev" onclick="psMove('c1',-1,event)">&#8249;</button>
+          <button class="ps-next" onclick="psMove('c1',1,event)">&#8250;</button>
+          <div class="ps-dots" id="psd-c1">
+            <span class="ps-dot active" onclick="psGo('c1',0,event)"></span>
+            <span class="ps-dot" onclick="psGo('c1',1,event)"></span>
+            <span class="ps-dot" onclick="psGo('c1',2,event)"></span>
+            <span class="ps-dot" onclick="psGo('c1',3,event)"></span>
+            <span class="ps-dot" onclick="psGo('c1',4,event)"></span>
+            <span class="ps-dot" onclick="psGo('c1',5,event)"></span>
+          </div>
+          <div class="ps-count" id="psc-c1">1 / 6</div>
+          <button class="ps-edit-btn" onclick="psOpenUpload('c1',event)" title="Upload photos">📷 Edit Photos</button>
+        </div>
+        <div class="clabs"><span class="cl cl-prem">Premium</span><span class="cl cl-sale">For Sale</span></div>
+        <button class="cfav" onclick="toggleFav(this)">🤍</button>
+      </div>
+      <div class="cbody">
+        <div class="cprice">₦420,000,000</div>
+        <div class="ctitle">5-Bedroom Luxury Detached Villa with BQ</div>
+        <div class="cloc">📍 Old GRA, Maitama, Abuja FCT</div>
+        <div class="cspecs"><span class="cspec">🛏 5 Beds</span><span class="cspec">🚿 6 Baths</span><span class="cspec">🚗 4-Car Garage</span><span class="cspec">📐 850 sqm</span><span class="cspec">🏊 Pool</span><span class="cspec">⚡ Full Power</span></div>
+      </div>
+      <div class="cfoot"><div class="cagent"><div class="adot">EA</div><span>Emeka Adeyemi · Sales</span></div><span>Listed 2 days ago</span></div>
+    </div>
+
+    <!-- CARD 2 — For Rent -->
+    <div class="card" data-cat="rent" data-id="c2">
+      <div class="cimg">
+        <div class="prop-slider" id="ps-c2">
+          <div class="ps-track" id="pst-c2">
+            <div class="ps-slide active"><div class="ps-ph" style="height:180px;background:linear-gradient(135deg,#1A4A8A,#2A6AAA);">🏢</div></div>
+            <div class="ps-slide"><div class="ps-ph" style="height:180px;background:linear-gradient(135deg,#1A4A8A,#2A6AAA);">🛏</div></div>
+            <div class="ps-slide"><div class="ps-ph" style="height:180px;background:linear-gradient(135deg,#1A4A8A,#2A6AAA);">🛋</div></div>
+            <div class="ps-slide"><div class="ps-ph" style="height:180px;background:linear-gradient(135deg,#1A4A8A,#2A6AAA);">🚿</div></div>
+            <div class="ps-slide"><div class="ps-ph" style="height:180px;background:linear-gradient(135deg,#1A4A8A,#2A6AAA);">🚗</div></div>
+            <div class="ps-slide"><div class="ps-ph" style="height:180px;background:linear-gradient(135deg,#1A4A8A,#2A6AAA);">🌳</div></div>
+          </div>
+          <button class="ps-prev" onclick="psMove('c2',-1,event)">&#8249;</button>
+          <button class="ps-next" onclick="psMove('c2',1,event)">&#8250;</button>
+          <div class="ps-dots" id="psd-c2"><span class="ps-dot active" onclick="psGo('c2',0,event)"></span><span class="ps-dot" onclick="psGo('c2',1,event)"></span><span class="ps-dot" onclick="psGo('c2',2,event)"></span><span class="ps-dot" onclick="psGo('c2',3,event)"></span><span class="ps-dot" onclick="psGo('c2',4,event)"></span><span class="ps-dot" onclick="psGo('c2',5,event)"></span></div>
+          <div class="ps-count" id="psc-c2">1 / 6</div>
+          <button class="ps-edit-btn" onclick="psOpenUpload('c2',event)">📷 Edit Photos</button>
+        </div>
+        <div class="clabs"><span class="cl cl-rent">For Rent</span></div>
+        <button class="cfav" onclick="toggleFav(this)">🤍</button>
+      </div>
+      <div class="cbody">
+        <div class="cprice rent">₦8,500,000 <span class="cprice-note">/yr</span></div>
+        <div class="ctitle">3-Bedroom Luxury Flat with Excellent Finishing</div>
+        <div class="cloc">📍 Wuse II, Abuja FCT</div>
+        <div class="cspecs"><span class="cspec">🛏 3 Beds</span><span class="cspec">🚿 3 Baths</span><span class="cspec">🚗 2 Parking</span></div>
+      </div>
+      <div class="cfoot"><div class="cagent"><div class="adot">FK</div><span>Fatima Kama · Lease</span></div><span>3 days ago</span></div>
+    </div>
+
+    <!-- CARD 3 — Short-Let -->
+    <div class="card" data-cat="hosp" data-id="c3">
+      <div class="cimg">
+        <div class="prop-slider" id="ps-c3">
+          <div class="ps-track" id="pst-c3">
+            <div class="ps-slide active"><div class="ps-ph" style="height:180px;background:linear-gradient(135deg,#8B2020,#C03030);">🏨</div></div>
+            <div class="ps-slide"><div class="ps-ph" style="height:180px;background:linear-gradient(135deg,#8B2020,#C03030);">🛏</div></div>
+            <div class="ps-slide"><div class="ps-ph" style="height:180px;background:linear-gradient(135deg,#8B2020,#C03030);">🛋</div></div>
+            <div class="ps-slide"><div class="ps-ph" style="height:180px;background:linear-gradient(135deg,#8B2020,#C03030);">🚿</div></div>
+            <div class="ps-slide"><div class="ps-ph" style="height:180px;background:linear-gradient(135deg,#8B2020,#C03030);">🍳</div></div>
+            <div class="ps-slide"><div class="ps-ph" style="height:180px;background:linear-gradient(135deg,#8B2020,#C03030);">🌅</div></div>
+          </div>
+          <button class="ps-prev" onclick="psMove('c3',-1,event)">&#8249;</button>
+          <button class="ps-next" onclick="psMove('c3',1,event)">&#8250;</button>
+          <div class="ps-dots" id="psd-c3"><span class="ps-dot active" onclick="psGo('c3',0,event)"></span><span class="ps-dot" onclick="psGo('c3',1,event)"></span><span class="ps-dot" onclick="psGo('c3',2,event)"></span><span class="ps-dot" onclick="psGo('c3',3,event)"></span><span class="ps-dot" onclick="psGo('c3',4,event)"></span><span class="ps-dot" onclick="psGo('c3',5,event)"></span></div>
+          <div class="ps-count" id="psc-c3">1 / 6</div>
+          <button class="ps-edit-btn" onclick="psOpenUpload('c3',event)">📷 Edit Photos</button>
+        </div>
+        <div class="clabs"><span class="cl cl-hosp">Short-Let</span><span class="cl cl-new">New</span></div>
+        <button class="cfav" onclick="toggleFav(this)">🤍</button>
+      </div>
+      <div class="cbody">
+        <div class="cprice" style="color:var(--purple)">₦95,000 <span class="cprice-note">/night</span></div>
+        <div class="ctitle">Fully Serviced 2-Bed Apartment · Premium Short-Let</div>
+        <div class="cloc">📍 Jabi Lake View, Abuja FCT</div>
+        <div class="cspecs"><span class="cspec">🛏 2 Beds</span><span class="cspec">🚿 2 Baths</span><span class="cspec">📺 Fully Furnished</span></div>
+      </div>
+      <div class="cfoot"><div class="cagent"><div class="adot">NK</div><span>Ngozi Kalu · Hospitality</span></div><span>1 day ago</span></div>
+    </div>
+
+    <!-- CARD 4 — For Sale -->
+    <div class="card" data-cat="sale" data-id="c4">
+      <div class="cimg">
+        <div class="prop-slider" id="ps-c4">
+          <div class="ps-track" id="pst-c4">
+            <div class="ps-slide active"><div class="ps-ph" style="height:180px;background:linear-gradient(135deg,#0F3D22,#1A5C35);">🏠</div></div>
+            <div class="ps-slide"><div class="ps-ph" style="height:180px;background:linear-gradient(135deg,#0F3D22,#1A5C35);">🛏</div></div>
+            <div class="ps-slide"><div class="ps-ph" style="height:180px;background:linear-gradient(135deg,#0F3D22,#1A5C35);">🛋</div></div>
+            <div class="ps-slide"><div class="ps-ph" style="height:180px;background:linear-gradient(135deg,#0F3D22,#1A5C35);">🚿</div></div>
+            <div class="ps-slide"><div class="ps-ph" style="height:180px;background:linear-gradient(135deg,#0F3D22,#1A5C35);">🚗</div></div>
+            <div class="ps-slide"><div class="ps-ph" style="height:180px;background:linear-gradient(135deg,#0F3D22,#1A5C35);">🌳</div></div>
+          </div>
+          <button class="ps-prev" onclick="psMove('c4',-1,event)">&#8249;</button>
+          <button class="ps-next" onclick="psMove('c4',1,event)">&#8250;</button>
+          <div class="ps-dots" id="psd-c4"><span class="ps-dot active" onclick="psGo('c4',0,event)"></span><span class="ps-dot" onclick="psGo('c4',1,event)"></span><span class="ps-dot" onclick="psGo('c4',2,event)"></span><span class="ps-dot" onclick="psGo('c4',3,event)"></span><span class="ps-dot" onclick="psGo('c4',4,event)"></span><span class="ps-dot" onclick="psGo('c4',5,event)"></span></div>
+          <div class="ps-count" id="psc-c4">1 / 6</div>
+          <button class="ps-edit-btn" onclick="psOpenUpload('c4',event)">📷 Edit Photos</button>
+        </div>
+        <div class="clabs"><span class="cl cl-sale">For Sale</span></div>
+        <button class="cfav" onclick="toggleFav(this)">🤍</button>
+      </div>
+      <div class="cbody">
+        <div class="cprice">₦185,000,000</div>
+        <div class="ctitle">4-Bedroom Semi-Detached Duplex with BQ</div>
+        <div class="cloc">📍 Gwarinpa Estate, Abuja FCT</div>
+        <div class="cspecs"><span class="cspec">🛏 4 Beds</span><span class="cspec">🚿 4 Baths</span><span class="cspec">🚗 2 Parking</span></div>
+      </div>
+      <div class="cfoot"><div class="cagent"><div class="adot">TO</div><span>Tunde Okafor · Sales</span></div><span>5 days ago</span></div>
+    </div>
+
+    <!-- CARD 5 — Lease -->
+    <div class="card" data-cat="lease" id="lease" data-id="c5">
+      <div class="cimg">
+        <div class="prop-slider" id="ps-c5">
+          <div class="ps-track" id="pst-c5">
+            <div class="ps-slide active"><div class="ps-ph" style="height:180px;background:linear-gradient(135deg,#4A1A6A,#6A3A8A);">🏢</div></div>
+            <div class="ps-slide"><div class="ps-ph" style="height:180px;background:linear-gradient(135deg,#4A1A6A,#6A3A8A);">🖥</div></div>
+            <div class="ps-slide"><div class="ps-ph" style="height:180px;background:linear-gradient(135deg,#4A1A6A,#6A3A8A);">🪑</div></div>
+            <div class="ps-slide"><div class="ps-ph" style="height:180px;background:linear-gradient(135deg,#4A1A6A,#6A3A8A);">🚿</div></div>
+            <div class="ps-slide"><div class="ps-ph" style="height:180px;background:linear-gradient(135deg,#4A1A6A,#6A3A8A);">🅿️</div></div>
+            <div class="ps-slide"><div class="ps-ph" style="height:180px;background:linear-gradient(135deg,#4A1A6A,#6A3A8A);">⚡</div></div>
+          </div>
+          <button class="ps-prev" onclick="psMove('c5',-1,event)">&#8249;</button>
+          <button class="ps-next" onclick="psMove('c5',1,event)">&#8250;</button>
+          <div class="ps-dots" id="psd-c5"><span class="ps-dot active" onclick="psGo('c5',0,event)"></span><span class="ps-dot" onclick="psGo('c5',1,event)"></span><span class="ps-dot" onclick="psGo('c5',2,event)"></span><span class="ps-dot" onclick="psGo('c5',3,event)"></span><span class="ps-dot" onclick="psGo('c5',4,event)"></span><span class="ps-dot" onclick="psGo('c5',5,event)"></span></div>
+          <div class="ps-count" id="psc-c5">1 / 6</div>
+          <button class="ps-edit-btn" onclick="psOpenUpload('c5',event)">📷 Edit Photos</button>
+        </div>
+        <div class="clabs"><span class="cl cl-lease">Lease</span></div>
+        <button class="cfav" onclick="toggleFav(this)">🤍</button>
+      </div>
+      <div class="cbody">
+        <div class="cprice lease">₦22,000,000 <span class="cprice-note">/yr</span></div>
+        <div class="ctitle">Grade-A Office Space — Open Plan, 400 sqm</div>
+        <div class="cloc">📍 Adeola Hopewell, Wuse II, Abuja</div>
+        <div class="cspecs"><span class="cspec">📐 400 sqm</span><span class="cspec">🅿️ 10 Spaces</span><span class="cspec">⚡ Full Power</span></div>
+      </div>
+      <div class="cfoot"><div class="cagent"><div class="adot">FK</div><span>Fatima Kama · Lease</span></div><span>1 week ago</span></div>
+    </div>
+
+    <!-- CARD 6 — Investment -->
+    <div class="card" data-cat="invest" id="investment" data-id="c6">
+      <div class="cimg">
+        <div class="prop-slider" id="ps-c6">
+          <div class="ps-track" id="pst-c6">
+            <div class="ps-slide active"><div class="ps-ph" style="height:180px;background:linear-gradient(135deg,#633806,#C8920A);">📈</div></div>
+            <div class="ps-slide"><div class="ps-ph" style="height:180px;background:linear-gradient(135deg,#633806,#C8920A);">📄</div></div>
+            <div class="ps-slide"><div class="ps-ph" style="height:180px;background:linear-gradient(135deg,#633806,#C8920A);">🌳</div></div>
+            <div class="ps-slide"><div class="ps-ph" style="height:180px;background:linear-gradient(135deg,#633806,#C8920A);">📍</div></div>
+            <div class="ps-slide"><div class="ps-ph" style="height:180px;background:linear-gradient(135deg,#633806,#C8920A);">🗺</div></div>
+            <div class="ps-slide"><div class="ps-ph" style="height:180px;background:linear-gradient(135deg,#633806,#C8920A);">🌄</div></div>
+          </div>
+          <button class="ps-prev" onclick="psMove('c6',-1,event)">&#8249;</button>
+          <button class="ps-next" onclick="psMove('c6',1,event)">&#8250;</button>
+          <div class="ps-dots" id="psd-c6"><span class="ps-dot active" onclick="psGo('c6',0,event)"></span><span class="ps-dot" onclick="psGo('c6',1,event)"></span><span class="ps-dot" onclick="psGo('c6',2,event)"></span><span class="ps-dot" onclick="psGo('c6',3,event)"></span><span class="ps-dot" onclick="psGo('c6',4,event)"></span><span class="ps-dot" onclick="psGo('c6',5,event)"></span></div>
+          <div class="ps-count" id="psc-c6">1 / 6</div>
+          <button class="ps-edit-btn" onclick="psOpenUpload('c6',event)">📷 Edit Photos</button>
+        </div>
+        <div class="clabs"><span class="cl cl-new">Investment</span></div>
+        <button class="cfav" onclick="toggleFav(this)">🤍</button>
+      </div>
+      <div class="cbody">
+        <div class="cprice" style="color:var(--gold)">₦75,000,000</div>
+        <div class="ctitle">Prime Land — 2,000 sqm, C of O · Katampe Extension</div>
+        <div class="cloc">📍 Katampe Extension, Abuja FCT</div>
+        <div class="cspecs"><span class="cspec">📐 2,000 sqm</span><span class="cspec">📄 C of O</span><span class="cspec">📍 Corner Piece</span></div>
+      </div>
+      <div class="cfoot"><div class="cagent"><div class="adot">BI</div><span>Bola Idris · Investment</span></div><span>Today</span></div>
+    </div>
+
+  </div><!-- /featured-grid -->
+</section>
+
+<!-- SERVICES SECTION -->
+<section class="sec sec-alt" id="services">
+  <div class="sec-head"><div><div class="sh-eyebrow">What We Do</div><div class="sh-title">Our <span>5 Core</span> Services</div></div></div>
+  <div class="services-grid">
+    <div class="srv-card"><span class="srv-card-icon">🏠</span><div class="srv-card-title">Property Sales</div><div class="srv-card-desc">Buy or sell residential and commercial properties across all FCT districts. End-to-end guidance from listing to key handover — verified titles and transparent pricing guaranteed.</div><a href="#browse" class="srv-card-link">Browse for Sale →</a></div>
+    <div class="srv-card" id="lease-section"><span class="srv-card-icon">🔑</span><div class="srv-card-title">Lease Services</div><div class="srv-card-desc">Short and long-term leases for residential apartments, duplexes, offices and commercial units. Our lease specialists handle negotiations, agreements and all tenancy documentation.</div><a href="#browse" class="srv-card-link">Browse Leases →</a></div>
+    <div class="srv-card" id="hospitality"><span class="srv-card-icon">🏨</span><div class="srv-card-title">Hospitality &amp; Short-Let</div><div class="srv-card-desc">Premium short-let and serviced apartment management in Abuja. We handle guest check-in, housekeeping, maintenance and maximise your rental yield for corporate travellers.</div><a href="#browse" class="srv-card-link">View Short-Let Properties →</a></div>
+    <div class="srv-card" id="management"><span class="srv-card-icon">⚙️</span><div class="srv-card-title">Property Management</div><div class="srv-card-desc">Full-service property management: tenant sourcing, rent collection, maintenance coordination, facility management and quarterly owner reports. We manage your asset professionally.</div><a href="#contact" class="srv-card-link">Request Management →</a></div>
+    <div class="srv-card" id="investment-section"><span class="srv-card-icon">📈</span><div class="srv-card-title">Investment Advisory</div><div class="srv-card-desc">Expert real estate investment consulting — land acquisition strategy, off-plan development opportunities, portfolio diversification and ROI analysis across Abuja's growing districts.</div><a href="#contact" class="srv-card-link">Book a Consultation →</a></div>
+    <div class="srv-card"><span class="srv-card-icon">📋</span><div class="srv-card-title">Documentation &amp; Legal</div><div class="srv-card-desc">Title verification, deed of assignment, survey plans, governor's consent and full land documentation support. We work with licensed legal practitioners to protect every transaction.</div><a href="#contact" class="srv-card-link">Learn More →</a></div>
+  </div>
+</section>
+
+<!-- BROWSE & FILTER -->
+<div class="browse-section" id="browse">
+  <div class="sec-head"><div><div class="sh-eyebrow">All Listings</div><div class="sh-title">Browse <span>Every Property</span></div></div></div>
+  <div class="browse-layout">
+    <aside class="filter-sidebar">
+      <button class="browse-filter-toggle" id="filter-toggle" onclick="toggleFilterSidebar()"><span>🔽 Filter Options</span><span class="browse-filter-toggle-icon">▼</span></button>
+      <div class="filter-sidebar-inner" id="filter-sidebar-inner">
+        <div class="filter-header"><span class="filter-header-title">🔽 Filter Properties</span><button class="filter-reset" onclick="resetFilters()">Reset All</button></div>
+        <div class="filter-group">
+          <div class="fg-label">Price Range (₦) <span id="price-display">₦5M — ₦500M</span></div>
+          <div class="range-wrap"><div class="range-inputs"><div class="range-track"></div><div class="range-fill" id="price-fill"></div><input type="range" class="range-input" id="price-min" min="5" max="500" value="5" oninput="updateRange()"><input type="range" class="range-input" id="price-max" min="5" max="500" value="500" oninput="updateRange()"></div><div class="range-labels"><span>₦5M</span><span>₦500M+</span></div></div>
+        </div>
+        <div class="filter-group">
+          <div class="fg-label">Bedrooms</div>
+          <div class="stepper-row"><span class="stepper-name">Min Beds</span><div class="stepper-btns"><button class="step-btn" onclick="step('beds-min',-1)">−</button><div class="step-val" id="beds-min">0</div><button class="step-btn" onclick="step('beds-min',1)">+</button></div></div>
+          <div class="stepper-row"><span class="stepper-name">Max Beds</span><div class="stepper-btns"><button class="step-btn" onclick="step('beds-max',-1)">−</button><div class="step-val" id="beds-max">5</div><button class="step-btn" onclick="step('beds-max',1)">+</button></div></div>
+        </div>
+        <div class="filter-group">
+          <div class="fg-label">Listing Type</div>
+          <ul class="check-list">
+            <li class="check-item"><input type="checkbox" checked id="f-sale"><label for="f-sale">For Sale</label><span class="check-count">18</span></li>
+            <li class="check-item"><input type="checkbox" checked id="f-rent"><label for="f-rent">For Rent</label><span class="check-count">24</span></li>
+            <li class="check-item"><input type="checkbox" checked id="f-lease"><label for="f-lease">Lease</label><span class="check-count">11</span></li>
+            <li class="check-item"><input type="checkbox" checked id="f-shortlet"><label for="f-shortlet">Short-Let</label><span class="check-count">9</span></li>
+            <li class="check-item"><input type="checkbox" checked id="f-invest"><label for="f-invest">Investment</label><span class="check-count">7</span></li>
+          </ul>
+        </div>
+        <div class="filter-group">
+          <div class="fg-label">Property Type</div>
+          <ul class="check-list">
+            <li class="check-item"><input type="checkbox" id="f-detached"><label for="f-detached">Detached House</label></li>
+            <li class="check-item"><input type="checkbox" id="f-flat"><label for="f-flat">Flat / Apartment</label></li>
+            <li class="check-item"><input type="checkbox" id="f-duplex"><label for="f-duplex">Terraced Duplex</label></li>
+            <li class="check-item"><input type="checkbox" id="f-serviced"><label for="f-serviced">Serviced Apartment</label></li>
+            <li class="check-item"><input type="checkbox" id="f-land"><label for="f-land">Land</label></li>
+            <li class="check-item"><input type="checkbox" id="f-office"><label for="f-office">Office / Commercial</label></li>
+          </ul>
+        </div>
+        <div class="filter-group">
+          <div class="fg-label">FCT District</div>
+          <select class="filter-select" id="f-district"><option value="">All Districts</option><option>Maitama</option><option>Asokoro</option><option>Wuse II</option><option>Gwarinpa</option><option>Jabi</option><option>Garki</option><option>Katampe</option><option>Apo</option><option>Life Camp</option><option>Kado</option><option>Lugbe</option></select>
+        </div>
+        <div class="filter-group">
+          <div class="fg-label">Amenities</div>
+          <ul class="check-list">
+            <li class="check-item"><input type="checkbox" id="f-pool"><label for="f-pool">Swimming Pool</label></li>
+            <li class="check-item"><input type="checkbox" id="f-gen"><label for="f-gen">Full Generator</label></li>
+            <li class="check-item"><input type="checkbox" id="f-bq"><label for="f-bq">Boys Quarters</label></li>
+            <li class="check-item"><input type="checkbox" id="f-sec"><label for="f-sec">24hr Security</label></li>
+            <li class="check-item"><input type="checkbox" id="f-cof"><label for="f-cof">C of O</label></li>
+          </ul>
+        </div>
+        <div style="padding:14px 16px;"><button class="btn-apply" onclick="applyFilters()">Apply Filters</button></div>
+      </div>
+    </aside>
+    <div>
+      <div class="active-filters" id="active-filters"></div>
+      <div class="results-bar">
+        <div class="results-count"><strong>69</strong> properties found</div>
+        <div class="results-sort"><span class="sort-label">Sort:</span><select class="sort-select"><option>Newest First</option><option>Price: Low to High</option><option>Price: High to Low</option></select><div class="view-toggle"><button class="vt-btn active">⊞</button><button class="vt-btn">☰</button></div></div>
+      </div>
+      <div class="results-grid">
+        <div class="card"><div class="cimg"><div class="cimg-ph" style="height:160px;background:linear-gradient(135deg,#1A5C35,#2A7050);">🏠</div><div class="clabs"><span class="cl cl-sale">For Sale</span></div><button class="cfav" onclick="toggleFav(this)">🤍</button></div><div class="cbody"><div class="cprice">₦95,000,000</div><div class="ctitle">3-Bed Detached in Estate</div><div class="cloc">📍 Life Camp, Abuja</div><div class="cspecs"><span class="cspec">🛏 3</span><span class="cspec">🚿 3</span><span class="cspec">📐 450sqm</span></div></div><div class="cfoot"><div class="cagent"><div class="adot">TO</div><span>Tunde Okafor</span></div><span>Today</span></div></div>
+        <div class="card"><div class="cimg"><div class="cimg-ph" style="height:160px;background:linear-gradient(135deg,#1A4A8A,#2A5A9A);">🏢</div><div class="clabs"><span class="cl cl-rent">For Rent</span></div><button class="cfav" onclick="toggleFav(this)">🤍</button></div><div class="cbody"><div class="cprice rent">₦5,200,000<span class="cprice-note">/yr</span></div><div class="ctitle">2-Bed Apartment, Fully Fitted</div><div class="cloc">📍 Garki II, Abuja</div><div class="cspecs"><span class="cspec">🛏 2</span><span class="cspec">🚿 2</span><span class="cspec">🚗 1</span></div></div><div class="cfoot"><div class="cagent"><div class="adot">FK</div><span>Fatima Kama</span></div><span>2 days ago</span></div></div>
+        <div class="card"><div class="cimg"><div class="cimg-ph" style="height:160px;background:linear-gradient(135deg,#8B2020,#C03030);">🏨</div><div class="clabs"><span class="cl cl-hosp">Short-Let</span></div><button class="cfav" onclick="toggleFav(this)">🤍</button></div><div class="cbody"><div class="cprice" style="color:var(--purple)">₦75,000<span class="cprice-note">/night</span></div><div class="ctitle">Serviced Studio, Asokoro</div><div class="cloc">📍 Asokoro, Abuja</div><div class="cspecs"><span class="cspec">🛏 1</span><span class="cspec">🚿 1</span><span class="cspec">📺 Furnished</span></div></div><div class="cfoot"><div class="cagent"><div class="adot">NK</div><span>Ngozi Kalu</span></div><span>Today</span></div></div>
+        <div class="card"><div class="cimg"><div class="cimg-ph" style="height:160px;background:linear-gradient(135deg,#633806,#C8920A);">🌳</div><div class="clabs"><span class="cl cl-land">Land</span><span class="cl cl-new">C of O</span></div><button class="cfav" onclick="toggleFav(this)">🤍</button></div><div class="cbody"><div class="cprice" style="color:var(--gold)">₦48,000,000</div><div class="ctitle">Plot of Land · 900 sqm · C of O</div><div class="cloc">📍 Kado, Abuja FCT</div><div class="cspecs"><span class="cspec">📐 900sqm</span><span class="cspec">📄 C of O</span></div></div><div class="cfoot"><div class="cagent"><div class="adot">BI</div><span>Bola Idris</span></div><span>3 days ago</span></div></div>
+      </div>
+      <div class="load-more-wrap"><button class="btn-load-more" onclick="loadMore()">Load More Properties</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- DISTRICTS -->
+<section class="sec" id="districts">
+  <div class="sec-head"><div><div class="sh-eyebrow">Explore by District</div><div class="sh-title">Abuja <span>FCT Areas</span></div></div><a href="#browse" class="sec-link">All Districts →</a></div>
+  <div class="areas-grid">
+    <div class="area-card" onclick="filterDistrict('Maitama')"><div class="area-bg" style="background:linear-gradient(135deg,#0A2916,#1A5C35);width:100%;height:100%;"></div><div class="a-overlay"></div><div class="a-info"><div class="a-name">Maitama</div><div class="a-tag">24 listings · Premium Zone</div></div></div>
+    <div class="area-card" onclick="filterDistrict('Asokoro')"><div class="area-bg" style="background:linear-gradient(135deg,#1A4A8A,#2A6AAA);width:100%;height:100%;"></div><div class="a-overlay"></div><div class="a-info"><div class="a-name">Asokoro</div><div class="a-tag">19 listings · Diplomatic Zone</div></div></div>
+    <div class="area-card" onclick="filterDistrict('Wuse II')"><div class="area-bg" style="background:linear-gradient(135deg,#4A1A6A,#6A3A8A);width:100%;height:100%;"></div><div class="a-overlay"></div><div class="a-info"><div class="a-name">Wuse II</div><div class="a-tag">31 listings · Commercial Hub</div></div></div>
+    <div class="area-card" onclick="filterDistrict('Gwarinpa')"><div class="area-bg" style="background:linear-gradient(135deg,#633806,#C8920A);width:100%;height:100%;"></div><div class="a-overlay"></div><div class="a-info"><div class="a-name">Gwarinpa</div><div class="a-tag">28 listings · Largest Estate</div></div></div>
+    <div class="area-card" onclick="filterDistrict('Jabi')"><div class="area-bg" style="background:linear-gradient(135deg,#1A5C35,#2A8050);width:100%;height:100%;"></div><div class="a-overlay"></div><div class="a-info"><div class="a-name">Jabi</div><div class="a-tag">17 listings · Lake District</div></div></div>
+    <div class="area-card" onclick="filterDistrict('Life Camp')"><div class="area-bg" style="background:linear-gradient(135deg,#333,#555);width:100%;height:100%;"></div><div class="a-overlay"></div><div class="a-info"><div class="a-name">Life Camp</div><div class="a-tag">22 listings · Karu Link</div></div></div>
+    <div class="area-card" onclick="filterDistrict('Katampe')"><div class="area-bg" style="background:linear-gradient(135deg,#8B2020,#C03030);width:100%;height:100%;"></div><div class="a-overlay"></div><div class="a-info"><div class="a-name">Katampe</div><div class="a-tag">15 listings · Extension Zone</div></div></div>
+    <div class="area-card" onclick="filterDistrict('Apo')"><div class="area-bg" style="background:linear-gradient(135deg,#2A5A2A,#3A7A3A);width:100%;height:100%;"></div><div class="a-overlay"></div><div class="a-info"><div class="a-name">Apo</div><div class="a-tag">13 listings · Resale Zone</div></div></div>
+    <div class="area-card" onclick="filterDistrict('Kado')"><div class="area-bg" style="background:linear-gradient(135deg,#2A2A6A,#4A4A8A);width:100%;height:100%;"></div><div class="a-overlay"></div><div class="a-info"><div class="a-name">Kado</div><div class="a-tag">10 listings · Quiet Residential</div></div></div>
+  </div>
+</section>
+
+<!-- WHY TRUST US -->
+<section class="sec sec-alt" id="about">
+  <div class="sec-head"><div><div class="sh-eyebrow">Why Choose Us</div><div class="sh-title">The <span>Ritzy</span> Difference</div></div></div>
+  <div class="why-grid">
+    <div class="why-card"><span class="why-icon">✅</span><div class="why-title">Fully Verified Listings</div><div class="why-desc">Every property is physically inspected and title documents confirmed before listing. Zero fake properties on our platform.</div></div>
+    <div class="why-card"><span class="why-icon">🏆</span><div class="why-title">5 Services, 1 Company</div><div class="why-desc">Sales, lease, hospitality, management and investment — seamlessly handled under one trusted brand in Abuja FCT.</div></div>
+    <div class="why-card"><span class="why-icon">👤</span><div class="why-title">Direct Agent Contact</div><div class="why-desc">Every listing is attached to a real Ritzy Homes agent. Chat directly, call directly — no middlemen, no runaround.</div></div>
+    <div class="why-card"><span class="why-icon">📄</span><div class="why-title">Legal Documentation Support</div><div class="why-desc">We guide buyers and tenants through C of O, R of O, Deed of Assignment and Governor's Consent — nothing left to chance.</div></div>
+    <div class="why-card"><span class="why-icon">💰</span><div class="why-title">Transparent Pricing</div><div class="why-desc">What you see is what you pay. No hidden charges, no inflated figures, no agent surcharge surprises.</div></div>
+    <div class="why-card"><span class="why-icon">📊</span><div class="why-title">Investment Intelligence</div><div class="why-desc">Our investment advisory team tracks FCT market trends — helping you buy at the right time, right zone and right price.</div></div>
+    <div class="why-card"><span class="why-icon">🔒</span><div class="why-title">Secure Transactions</div><div class="why-desc">All financial transactions recommended through official escrow and banking channels — your money is never at risk.</div></div>
+    <div class="why-card"><span class="why-icon">🌟</span><div class="why-title">CAC Registered</div><div class="why-desc">Registered with CAC and fully compliant with all FCT property regulations and Land Use Act requirements.</div></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="sec">
+  <div class="sec-head"><div><div class="sh-eyebrow">Process</div><div class="sh-title">How <span>Ritzy Works</span></div></div></div>
+  <div class="process-grid">
+    <div class="pstep"><div class="pnum">1</div><div class="ptitle">Search &amp; Discover</div><div class="pdesc">Use our search to find verified properties across Abuja's best districts — filter by price, type, bedrooms and service.</div></div>
+    <div class="pstep"><div class="pnum">2</div><div class="ptitle">Talk to an Agent</div><div class="pdesc">Connect directly with your assigned Ritzy Homes agent. Chat, call or WhatsApp — they know every detail of the listing.</div></div>
+    <div class="pstep"><div class="pnum">3</div><div class="ptitle">Inspect &amp; Verify</div><div class="pdesc">We arrange a physical inspection at your convenience. Title documents and ownership confirmed on the spot.</div></div>
+    <div class="pstep"><div class="pnum">4</div><div class="ptitle">Close &amp; Settle</div><div class="pdesc">Documentation prepared, agreements signed, payment processed securely — keys in your hand, stress-free.</div></div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div>
+    <div class="cta-eyebrow">Ready to Start?</div>
+    <div class="cta-title">Find Your Dream<br><span>Abuja Property</span> Today</div>
+  </div>
+  <div class="cta-btns">
+    <button class="btn-solid-w" onclick="window.scrollTo({top:0,behavior:'smooth'})">Search Properties</button>
+    <button class="btn-outline-w" onclick="openModal('register-modal')">List Your Property</button>
+  </div>
+</div>
+
+<!-- AGENT PORTAL -->
+<section class="portal-section" id="portal">
+  <div class="portal-grid">
+    <div class="portal-content">
+      <div class="portal-eyebrow">For Ritzy Agents</div>
+      <div class="portal-title">Your Personal<br><span>Agent Dashboard</span></div>
+      <div class="portal-desc">Ritzy Homes agents get their own secure account to manage listings, receive inquiries, track performance and chat directly with interested clients — all from a dedicated dashboard built for professionals.</div>
+      <div class="portal-features">
+        <div class="pf"><span class="pf-icon">🏠</span><span><strong>Post Listings Directly:</strong> Add properties from your dashboard — they go live after admin approval and appear in your personal listings panel.</span></div>
+        <div class="pf"><span class="pf-icon">💬</span><span><strong>Direct Client Chat:</strong> Clients message you through the listing page. All conversations land in your inbox — respond in real time.</span></div>
+        <div class="pf"><span class="pf-icon">📋</span><span><strong>Assigned Properties:</strong> Properties assigned to you by Ritzy management automatically appear on your dashboard with full client inquiry history.</span></div>
+        <div class="pf"><span class="pf-icon">📊</span><span><strong>Performance Tracking:</strong> See views, inquiries and closings your listings generate — monthly and cumulative.</span></div>
+        <div class="pf"><span class="pf-icon">🔐</span><span><strong>Company Agents Only:</strong> Accounts are created exclusively for verified Ritzy Homes staff. Contact HR to activate yours.</span></div>
+      </div>
+      <div class="portal-btns">
+        <button class="btn-portal-primary" onclick="openModal('login-modal')">🔐 Agent Login</button>
+        <button class="btn-portal-outline" onclick="openModal('register-modal')">Request Account Access</button>
+      </div>
+    </div>
+    <div class="portal-mockup">
+      <div class="pm-head"><div class="pm-title">Dashboard — Emeka Adeyemi</div><div class="pm-dot"></div></div>
+      <div class="pm-body">
+        <div class="pm-stat-row">
+          <div class="pm-stat"><span class="pm-stat-num">12</span><span class="pm-stat-lbl">Active Listings</span></div>
+          <div class="pm-stat"><span class="pm-stat-num">34</span><span class="pm-stat-lbl">Inquiries</span></div>
+          <div class="pm-stat"><span class="pm-stat-num">5</span><span class="pm-stat-lbl">Closed</span></div>
+        </div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:.6rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px;">My Listings</div>
+        <div class="pm-listing"><div class="pm-limg">🏛</div><div class="pm-linfo"><div class="pm-ltitle">5-Bed Luxury Villa · Maitama</div><div class="pm-lmeta">₦420M · 2 days ago</div></div><div class="pm-status pm-active">Active</div><div class="pm-msg-badge">4</div></div>
+        <div class="pm-listing"><div class="pm-limg">🏢</div><div class="pm-linfo"><div class="pm-ltitle">3-Bed Flat · Wuse II</div><div class="pm-lmeta">₦8.5M/yr · 3 days ago</div></div><div class="pm-status pm-inquiry">3 Inquiries</div><div class="pm-msg-badge">3</div></div>
+        <div class="pm-listing"><div class="pm-limg">🌳</div><div class="pm-linfo"><div class="pm-ltitle">Land 900sqm · Kado · C of O</div><div class="pm-lmeta">₦48M · 1 week ago</div></div><div class="pm-status pm-active">Active</div></div>
+      </div>
+      <div class="pm-footer"><span class="pm-footer-text">💬 2 unread messages</span><button class="pm-chat-btn" onclick="openModal('login-modal')">Open Chat</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENTS -->
+<section class="sec" id="agents">
+  <div class="sec-head"><div><div class="sh-eyebrow">Meet the Team</div><div class="sh-title">Our <span>Verified</span> Agents</div></div><a href="#contact" class="sec-link">All Agents →</a></div>
+  <div class="agent-grid">
+    <div class="ag"><div class="ag-av">👨🏾</div><div class="ag-name">Emeka Adeyemi</div><div class="ag-zone">Maitama · Asokoro</div><div class="ag-badge ab-sales">Sales Specialist</div><div class="ag-spec">Luxury Residential</div><div class="ag-stats"><div class="ag-stat"><strong>47</strong><span>Listings</span></div><div class="ag-stat"><strong>32</strong><span>Closed</span></div><div class="ag-stat"><strong>4.9★</strong><span>Rating</span></div></div><button class="ag-btn" onclick="openChat('Emeka Adeyemi')">💬 Chat Now</button></div>
+    <div class="ag"><div class="ag-av">👩🏾</div><div class="ag-name">Fatima Kama</div><div class="ag-zone">Wuse II · Garki</div><div class="ag-badge ab-lease">Lease Specialist</div><div class="ag-spec">Commercial &amp; Residential Lease</div><div class="ag-stats"><div class="ag-stat"><strong>38</strong><span>Listings</span></div><div class="ag-stat"><strong>28</strong><span>Closed</span></div><div class="ag-stat"><strong>4.8★</strong><span>Rating</span></div></div><button class="ag-btn" onclick="openChat('Fatima Kama')">💬 Chat Now</button></div>
+    <div class="ag"><div class="ag-av">👩🏽</div><div class="ag-name">Ngozi Kalu</div><div class="ag-zone">Jabi · Asokoro</div><div class="ag-badge ab-hosp">Hospitality Lead</div><div class="ag-spec">Short-Let &amp; Serviced Apts</div><div class="ag-stats"><div class="ag-stat"><strong>22</strong><span>Listings</span></div><div class="ag-stat"><strong>19</strong><span>Closed</span></div><div class="ag-stat"><strong>5.0★</strong><span>Rating</span></div></div><button class="ag-btn" onclick="openChat('Ngozi Kalu')">💬 Chat Now</button></div>
+    <div class="ag"><div class="ag-av">👨🏽</div><div class="ag-name">Tunde Okafor</div><div class="ag-zone">Gwarinpa · Life Camp</div><div class="ag-badge ab-mgmt">Property Manager</div><div class="ag-spec">Full Property Management</div><div class="ag-stats"><div class="ag-stat"><strong>31</strong><span>Listings</span></div><div class="ag-stat"><strong>24</strong><span>Closed</span></div><div class="ag-stat"><strong>4.7★</strong><span>Rating</span></div></div><button class="ag-btn" onclick="openChat('Tunde Okafor')">💬 Chat Now</button></div>
+    <div class="ag"><div class="ag-av">👨🏾</div><div class="ag-name">Bola Idris</div><div class="ag-zone">Katampe · Kado · Apo</div><div class="ag-badge ab-inv">Investment Advisor</div><div class="ag-spec">Real Estate Investment</div><div class="ag-stats"><div class="ag-stat"><strong>29</strong><span>Listings</span></div><div class="ag-stat"><strong>20</strong><span>Closed</span></div><div class="ag-stat"><strong>4.9★</strong><span>Rating</span></div></div><button class="ag-btn" onclick="openChat('Bola Idris')">💬 Chat Now</button></div>
+    <div class="ag"><div class="ag-av">👩🏾</div><div class="ag-name">Chioma Eze</div><div class="ag-zone">Maitama · Asokoro</div><div class="ag-badge ab-sales">Sales Specialist</div><div class="ag-spec">Off-Plan &amp; New Builds</div><div class="ag-stats"><div class="ag-stat"><strong>18</strong><span>Listings</span></div><div class="ag-stat"><strong>14</strong><span>Closed</span></div><div class="ag-stat"><strong>4.8★</strong><span>Rating</span></div></div><button class="ag-btn" onclick="openChat('Chioma Eze')">💬 Chat Now</button></div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section class="sec sec-alt">
+  <div class="sec-head"><div><div class="sh-eyebrow">Resources</div><div class="sh-title">News &amp; <span>Property Guides</span></div></div><a href="#" class="sec-link">All Articles →</a></div>
+  <div class="news-grid">
+    <div class="ncard"><div class="ncard-img" style="background:linear-gradient(135deg,#0A2916,#1A5C35);">🏛</div><div class="ncard-body"><span class="ncat ncat-m">Market</span><div class="ncard-title">Abuja Property Prices in 2026 — District by District Analysis</div><div class="ncard-ex">Maitama and Asokoro continue to lead in premium pricing while Gwarinpa and Life Camp offer the best value for first-time buyers.</div><div class="ncard-meta"><span>March 18, 2026</span><span>8 min read</span></div></div></div>
+    <div class="ncard"><div class="ncard-img" style="background:linear-gradient(135deg,#633806,#C8920A);">📈</div><div class="ncard-body"><span class="ncat ncat-i">Investment</span><div class="ncard-title">Top 5 FCT Investment Zones for 2026 — Where Smart Money Is Going</div><div class="ncard-ex">Katampe Extension, Kuje and Lugbe are emerging as the most promising capital-appreciation zones as infrastructure spending accelerates.</div><div class="ncard-meta"><span>March 12, 2026</span><span>6 min read</span></div></div></div>
+    <div class="ncard"><div class="ncard-img" style="background:linear-gradient(135deg,#8B2020,#C03030);">🏨</div><div class="ncard-body"><span class="ncat ncat-h">Hospitality</span><div class="ncard-title">Short-Let in Abuja — Is Your Property Earning Enough?</div><div class="ncard-ex">Properly managed short-let units in Jabi and Asokoro are averaging 35% more than traditional annual rents — here's how to maximise yours.</div><div class="ncard-meta"><span>March 7, 2026</span><span>5 min read</span></div></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" id="contact">
+  <div class="sec-head"><div><div class="sh-eyebrow">Get in Touch</div><div class="sh-title">Contact <span>Ritzy Homes</span></div></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;">
+    <div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="fci"><span>📍</span><div><strong>Head Office</strong><br>15, Oyi crescent, Maitama, Abuja FCT</div></div>
+        <div class="fci"><span>📞</span><div><strong>Phone</strong><br><a href="tel:+2348138471773">+234 813 847 1773</a></div></div>
+        <div class="fci"><span>✉</span><div><strong>Email</strong><br><a href="mailto:info@ritzyhomesltd.com">info@ritzyhomesltd.com</a></div></div>
+        <div class="fci"><span>🕐</span><div><strong>Office Hours</strong><br>Mon–Fri 8am–6pm · Sat 9am–4pm · Sun by appointment</div></div>
+        <div class="fci"><span>🏆</span><div><strong>CAC Registration</strong><br>RC 1706261</div></div>
+      </div>
+    </div>
+    <div style="background:var(--off);border:1px solid var(--border);padding:24px;">
+      <div style="font-family:'Montserrat',sans-serif;font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--green);margin-bottom:16px;">Send Us a Message</div>
+      <div class="form-group"><label>Full Name</label><input type="text" placeholder="Your full name"></div>
+      <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+234 xxx xxx xxxx"></div>
+      <div class="form-group"><label>Email Address</label><input type="email" placeholder="your@email.com"></div>
+      <div class="form-group"><label>Service Interest</label><select><option>I want to buy a property</option><option>I want to rent / lease</option><option>I want to sell my property</option><option>Short-let management</option><option>Property management</option><option>Investment advisory</option></select></div>
+      <div class="form-group"><label>Message</label><textarea rows="3" placeholder="Tell us about your property needs…"></textarea></div>
+      <button class="btn-form-submit" onclick="showToast('✅ Message sent! We will contact you within 24 hours.')">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="fl-logo">Ritzy Homes Ltd</div>
+      <div class="fl-sub">Sales · Lease · Hospitality · Management · Investment</div>
+      <div class="fl-tagline">"Abuja's property, handled with integrity."</div>
+      <div class="fl-desc">Ritzy Homes Ltd is Abuja's trusted full-service real estate company, providing verified sales, lease, hospitality, property management and investment advisory services across all FCT districts.</div>
+      <div class="fci"><span>📍</span><span>15, Oyi crescent, Maitama, Abuja FCT</span></div>
+      <div class="fci"><span>📞</span><a href="tel:+2348138471773">+234 813 847 1773</a></div>
+      <div class="fci"><span>✉</span><a href="mailto:info@ritzyhomesltd.com">info@ritzyhomesltd.com</a></div>
+    </div>
+    <div>
+      <div class="fct">Our Services</div>
+      <ul class="fl"><li><a href="#sales">Property Sales</a></li><li><a href="#lease-section">Lease Services</a></li><li><a href="#hospitality">Hospitality &amp; Short-Let</a></li><li><a href="#management">Property Management</a></li><li><a href="#investment">Investment Advisory</a></li><li><a href="#contact">Documentation &amp; Legal</a></li></ul>
+    </div>
+    <div>
+      <div class="fct">FCT Districts</div>
+      <ul class="fl"><li><a href="#">Maitama</a></li><li><a href="#">Asokoro</a></li><li><a href="#">Wuse II</a></li><li><a href="#">Gwarinpa</a></li><li><a href="#">Jabi</a></li><li><a href="#">Katampe</a></li><li><a href="#">Life Camp</a></li><li><a href="#">Kado · Apo · Garki</a></li></ul>
+    </div>
+    <div>
+      <div class="fct">Company</div>
+      <ul class="fl"><li><a href="#about">About Ritzy Homes</a></li><li><a href="#agents">Meet Our Agents</a></li><li><a href="#portal">Agent Portal</a></li><li><a href="#">Careers</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li><li><a href="#">Report a Listing</a></li></ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Ritzy Homes Ltd · RC 1706261 · All rights reserved.</span>
+    <span>Built for Abuja. Trusted across FCT. <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Sitemap</a></span>
+  </div>
+</footer>
+
+<!-- ═══ LOGIN MODAL ═══ -->
+<div class="modal-overlay" id="login-modal">
+  <div class="modal">
+    <div class="modal-head"><span class="modal-head-title">🔐 Agent Login — Ritzy Homes</span><button class="modal-close" onclick="closeModal('login-modal')">✕</button></div>
+    <div class="modal-body">
+      <div class="modal-subtitle">Sign in to your Ritzy Homes agent account to manage listings, view inquiries and chat with clients.</div>
+      <div class="form-group"><label>Work Email</label><input type="email" id="login-email" placeholder="yourname@ritzyhomesltd.com"></div>
+      <div class="form-group"><label>Password</label><input type="password" id="login-pass" placeholder="Enter your password"></div>
+      <div class="form-note"><a href="#">Forgot your password?</a> · Account issues? <a href="mailto:hr@ritzyhomesltd.com">hr@ritzyhomesltd.com</a></div>
+      <button class="btn-form-submit" onclick="handleLogin()">Login to Dashboard →</button>
+      <div class="modal-divider">— or —</div>
+      <div class="modal-alt">Not a Ritzy agent? <a onclick="closeModal('login-modal');openModal('register-modal');return false;" href="#">Request account access</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ REGISTER MODAL ═══ -->
+<div class="modal-overlay" id="register-modal">
+  <div class="modal">
+    <div class="modal-head"><span class="modal-head-title">📋 List a Property / Request Agent Access</span><button class="modal-close" onclick="closeModal('register-modal')">✕</button></div>
+    <div class="modal-body">
+      <div class="modal-subtitle">For Ritzy Homes agents: request to activate your agent account. For property owners: submit your listing for review.</div>
+      <div class="form-group"><label>Full Name</label><input type="text" placeholder="Your full name"></div>
+      <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+234 xxx xxx xxxx"></div>
+      <div class="form-group"><label>Email Address</label><input type="email" placeholder="your@email.com"></div>
+      <div class="form-group"><label>Request Type</label>
+        <select id="req-type" onchange="toggleFormSection()">
+          <option value="owner">I am a property owner — I want to list</option>
+          <option value="agent">I am a Ritzy Homes agent — activate my account</option>
+        </select>
+      </div>
+      <div id="owner-fields">
+        <div class="form-group"><label>Property Address</label><input type="text" placeholder="Full property address, Abuja FCT"></div>
+        <div class="form-group"><label>Service Type</label><select><option>For Sale</option><option>For Rent</option><option>Lease</option><option>Short-Let / Hospitality</option><option>Investment Listing</option></select></div>
+        <div class="form-group"><label>Asking Price (₦)</label><input type="text" placeholder="e.g. ₦85,000,000"></div>
+        <div class="form-group"><label>Description</label><textarea rows="3" placeholder="Describe the property — bedrooms, key features, title type…"></textarea></div>
+      </div>
+      <div id="agent-fields" style="display:none;">
+        <div class="form-group"><label>Staff ID</label><input type="text" placeholder="Your Ritzy Homes staff ID"></div>
+        <div class="form-group"><label>Specialisation</label><select><option>Sales</option><option>Lease</option><option>Hospitality</option><option>Property Management</option><option>Investment</option></select></div>
+        <div class="form-group"><label>Reason for Access</label><textarea rows="2" placeholder="Briefly explain why you need portal access…"></textarea></div>
+      </div>
+      <div class="form-note">All submissions reviewed within 24 hours. Title verification required before any listing goes live.</div>
+      <button class="btn-form-submit" onclick="handleSubmit()">Submit Request →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CHAT MODAL ═══ -->
+<div class="modal-overlay" id="chat-modal">
+  <div class="modal">
+    <div class="modal-head"><span class="modal-head-title" id="chat-modal-title">💬 Chat with Agent</span><button class="modal-close" onclick="closeModal('chat-modal')">✕</button></div>
+    <div class="modal-body">
+      <div class="modal-subtitle" id="chat-modal-sub">Send a direct message. The agent will respond via the platform or WhatsApp within 2 hours.</div>
+      <div style="background:var(--off);border:1px solid var(--border);padding:12px;margin-bottom:14px;font-size:.78rem;color:var(--muted);">💡 For immediate response, use the WhatsApp button below.</div>
+      <div class="form-group"><label>Your Name</label><input type="text" placeholder="Your full name"></div>
+      <div class="form-group"><label>Phone / WhatsApp</label><input type="tel" placeholder="+234 xxx xxx xxxx"></div>
+      <div class="form-group"><label>Property of Interest</label><input type="text" id="chat-property" placeholder="Property name or address"></div>
+      <div class="form-group"><label>Message</label><textarea rows="3" placeholder="Ask about availability, arrange viewing, discuss price…"></textarea></div>
+      <button class="btn-form-submit" onclick="handleChatSend()">Send Message →</button>
+      <div class="modal-divider">— or —</div>
+      <button onclick="openWhatsApp()" style="width:100%;background:#25D366;color:#fff;border:none;padding:12px;font-family:'Montserrat',sans-serif;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;">📱 Message on WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PHOTO UPLOAD MODAL (visible to admin/agents only) ═══ -->
+<div class="modal-overlay" id="photo-upload-modal">
+  <div class="modal" style="max-width:500px;">
+    <div class="modal-head">
+      <span class="modal-head-title">📷 Edit Property Photos</span>
+      <button class="modal-close" onclick="closeModal('photo-upload-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-subtitle" id="pu-subtitle">Upload up to 6 photos for this property. Click any slot to choose an image from your computer.</div>
+      <div class="pu-grid" id="pu-grid"><!-- Slots built by JS --></div>
+      <div style="margin-top:14px;padding:10px 12px;background:var(--gold-pale);border:1px solid rgba(200,146,10,.25);font-size:.7rem;color:#5A3E00;line-height:1.6;">
+        ⚠️ <strong>Note for admin:</strong> Photos are saved in your browser session for demonstration. To make them permanent across all devices, a backend server must be connected by your developer.
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px;">
+        <button class="btn-form-submit" onclick="puSave()">✅ Save Photos</button>
+        <button onclick="closeModal('photo-upload-modal')" style="flex:1;background:transparent;color:var(--muted);border:1.5px solid var(--border);padding:12px;font-family:'Montserrat',sans-serif;font-size:.66rem;font-weight:700;text-transform:uppercase;cursor:pointer;">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Agent Dashboard — Ritzy Homes Ltd</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800;900&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --green:      #1A5C35;
+  --green-dark: #0F3D22;
+  --green-deep: #0A2916;
+  --gold:       #C8920A;
+  --gold-light: #E8B020;
+  --gold-pale:  #FDF3DC;
+  --white:      #FFFFFF;
+  --off:        #F6F8F6;
+  --border:     #DFE8DF;
+  --text:       #1C1C1C;
+  --muted:      #5A6A5A;
+  --lt-muted:   #8A9A8A;
+  --red:        #B83232;
+  --blue:       #1A4A8A;
+  --sb-w:       240px;
+  --top-h:      60px;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { font-size:16px; }
+body { font-family:'Open Sans',sans-serif; background:var(--off); color:var(--text); line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+button { cursor:pointer; font-family:inherit; }
+a { color:inherit; text-decoration:none; }
+
+/* ── SIDEBAR ── */
+.sidebar {
+  position:fixed; top:0; left:0;
+  width:var(--sb-w); height:100vh;
+  background:var(--green-deep);
+  display:flex; flex-direction:column;
+  z-index:200; overflow-y:auto; overflow-x:hidden;
+  transition:transform .28s ease;
+  scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.1) transparent;
+}
+.sidebar::-webkit-scrollbar { width:3px; }
+.sidebar::-webkit-scrollbar-thumb { background:rgba(255,255,255,.12); }
+
+.sb-brand { padding:18px 16px 14px; border-bottom:1px solid rgba(255,255,255,.08); flex-shrink:0; }
+.sb-brand-name { font-family:'Montserrat',sans-serif; font-size:.86rem; font-weight:900; color:#fff; display:block; }
+.sb-brand-sub  { font-family:'Montserrat',sans-serif; font-size:.43rem; font-weight:800; color:var(--gold); text-transform:uppercase; letter-spacing:.13em; display:block; margin-top:3px; }
+
+.sb-agent { padding:14px 16px; border-bottom:1px solid rgba(255,255,255,.08); display:flex; align-items:center; gap:10px; flex-shrink:0; }
+.sb-avatar { width:40px; height:40px; border-radius:50%; background:var(--green); border:2px solid var(--gold); display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; }
+.sb-agent-info { min-width:0; }
+.sb-agent-name { font-family:'Montserrat',sans-serif; font-size:.65rem; font-weight:800; color:#fff; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.sb-agent-role { font-size:.5rem; font-weight:700; color:var(--gold); text-transform:uppercase; letter-spacing:.06em; display:block; margin-top:2px; }
+.sb-online { display:inline-block; width:6px; height:6px; border-radius:50%; background:#4CAF50; margin-right:4px; vertical-align:middle; }
+
+.sb-nav { flex:1; padding:8px 0 6px; }
+.sb-group-label { font-family:'Montserrat',sans-serif; font-size:.43rem; font-weight:800; text-transform:uppercase; letter-spacing:.16em; color:rgba(255,255,255,.28); padding:12px 16px 4px; display:block; }
+.sb-link {
+  display:flex; align-items:center; gap:10px;
+  padding:10px 16px; width:100%;
+  background:none; border:none; border-left:3px solid transparent;
+  color:rgba(255,255,255,.56); font-family:'Montserrat',sans-serif;
+  font-size:.59rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em;
+  text-align:left; cursor:pointer;
+  transition:background .15s, color .15s, border-color .15s;
+  white-space:nowrap;
+}
+.sb-link:hover { background:rgba(255,255,255,.06); color:#fff; }
+.sb-link.active { background:rgba(255,255,255,.09); color:#fff; border-left-color:var(--gold); }
+.sb-icon { font-size:.86rem; width:18px; text-align:center; flex-shrink:0; }
+.sb-badge { margin-left:auto; background:var(--red); color:#fff; border-radius:10px; font-size:.49rem; font-weight:800; padding:2px 6px; min-width:17px; text-align:center; flex-shrink:0; }
+
+.sb-footer { border-top:1px solid rgba(255,255,255,.08); padding:12px 16px; flex-shrink:0; display:flex; flex-direction:column; gap:2px; }
+.sb-footer-btn { display:flex; align-items:center; gap:8px; color:rgba(255,255,255,.36); font-family:'Montserrat',sans-serif; font-size:.57rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; background:none; border:none; cursor:pointer; padding:7px 0; transition:color .2s; text-align:left; width:100%; }
+.sb-footer-btn:hover { color:#fff; }
+
+/* Mobile overlay */
+.sb-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.52); z-index:190; }
+
+/* ── MAIN WRAP ── */
+.main-wrap { margin-left:var(--sb-w); min-height:100vh; display:flex; flex-direction:column; }
+
+/* ── TOP BAR ── */
+.topbar { height:var(--top-h); background:var(--white); border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; padding:0 22px; gap:12px; position:sticky; top:0; z-index:100; flex-shrink:0; }
+.topbar-left { display:flex; align-items:center; gap:12px; min-width:0; flex:1; }
+
+.tb-hamburger { display:none; background:none; border:1.5px solid var(--border); width:36px; height:36px; align-items:center; justify-content:center; font-size:1.05rem; cursor:pointer; flex-shrink:0; color:var(--text); transition:border-color .2s; }
+.tb-hamburger:hover { border-color:var(--green); }
+
+.page-title { font-family:'Montserrat',sans-serif; font-size:.86rem; font-weight:900; color:var(--text); text-transform:uppercase; letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.page-title span { color:var(--green); }
+
+.topbar-right { display:flex; align-items:center; gap:10px; flex-shrink:0; }
+.tb-search { border:1.5px solid var(--border); padding:7px 12px; font-size:.75rem; color:var(--text); outline:none; width:175px; transition:border-color .2s; background:var(--white); }
+.tb-search:focus { border-color:var(--green); }
+
+.tb-notif { position:relative; background:none; border:1.5px solid var(--border); width:36px; height:36px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:.9rem; transition:border-color .2s; flex-shrink:0; }
+.tb-notif:hover { border-color:var(--green); }
+.notif-dot { position:absolute; top:5px; right:5px; width:7px; height:7px; background:var(--red); border-radius:50%; border:1.5px solid #fff; pointer-events:none; }
+
+.tb-user { display:flex; align-items:center; gap:7px; cursor:pointer; padding:4px 6px; transition:background .15s; border-radius:3px; }
+.tb-user:hover { background:var(--off); }
+.tb-avatar { width:32px; height:32px; border-radius:50%; background:var(--green); border:2px solid var(--gold); display:flex; align-items:center; justify-content:center; font-size:.82rem; flex-shrink:0; }
+.tb-name { font-family:'Montserrat',sans-serif; font-size:.59rem; font-weight:800; color:var(--text); white-space:nowrap; }
+
+/* ── PAGE BODY ── */
+.page-body { padding:22px; flex:1; }
+
+/* ── WELCOME BANNER ── */
+.welcome-banner { background:linear-gradient(100deg,var(--green-dark),var(--green)); padding:18px 22px; display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:20px; flex-wrap:wrap; }
+.wb-greeting { font-family:'Montserrat',sans-serif; font-size:.52rem; font-weight:800; color:rgba(255,255,255,.6); text-transform:uppercase; letter-spacing:.1em; margin-bottom:3px; }
+.wb-name { font-family:'Montserrat',sans-serif; font-size:.96rem; font-weight:900; color:#fff; text-transform:uppercase; }
+.wb-name span { color:var(--gold-light); }
+.wb-btn { background:var(--gold); color:#111; border:none; font-family:'Montserrat',sans-serif; font-size:.58rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; padding:10px 16px; cursor:pointer; transition:background .2s; white-space:nowrap; flex-shrink:0; }
+.wb-btn:hover { background:var(--gold-light); }
+
+/* ── STAT CARDS ── */
+.stat-row { display:grid; grid-template-columns:repeat(4,1fr); gap:13px; margin-bottom:20px; }
+.stat-card { background:var(--white); border:1px solid var(--border); border-top:4px solid var(--green); padding:15px 15px 13px; }
+.stat-card.gold { border-top-color:var(--gold); }
+.stat-card.blue { border-top-color:var(--blue); }
+.stat-card.red  { border-top-color:var(--red);  }
+.stat-icon { font-size:1.25rem; margin-bottom:6px; display:block; }
+.stat-num { font-family:'Montserrat',sans-serif; font-size:1.45rem; font-weight:900; color:var(--text); line-height:1; margin-bottom:4px; }
+.stat-lbl { font-family:'Montserrat',sans-serif; font-size:.5rem; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:var(--lt-muted); margin-bottom:3px; }
+.stat-change { font-size:.6rem; font-weight:600; color:var(--green); }
+.stat-change.down { color:var(--red); }
+
+/* ── TWO-COL ── */
+.two-col { display:grid; grid-template-columns:1fr 300px; gap:16px; margin-bottom:20px; align-items:start; }
+
+/* ── PANEL ── */
+.panel { background:var(--white); border:1px solid var(--border); }
+.panel-head { background:var(--green); padding:11px 15px; display:flex; justify-content:space-between; align-items:center; }
+.panel-title { font-family:'Montserrat',sans-serif; font-size:.6rem; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:#fff; }
+.panel-action { font-family:'Montserrat',sans-serif; font-size:.52rem; font-weight:700; text-transform:uppercase; color:rgba(255,255,255,.65); background:none; border:none; cursor:pointer; text-decoration:underline; white-space:nowrap; }
+.panel-action:hover { color:var(--gold-light); }
+
+/* ── LISTING ROWS ── */
+.listing-row { display:flex; align-items:center; gap:10px; padding:11px 15px; border-bottom:1px solid var(--border); cursor:pointer; transition:background .15s; min-width:0; }
+.listing-row:last-child { border-bottom:none; }
+.listing-row:hover { background:var(--off); }
+.lr-img { width:44px; height:44px; background:linear-gradient(135deg,var(--green),#2A7050); display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0; }
+.lr-info { flex:1; min-width:0; }
+.lr-title { font-family:'Montserrat',sans-serif; font-size:.66rem; font-weight:700; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-bottom:2px; }
+.lr-loc { font-size:.58rem; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.lr-price { font-family:'Montserrat',sans-serif; font-size:.65rem; font-weight:900; color:var(--green); white-space:nowrap; flex-shrink:0; }
+.lr-status { font-size:.48rem; font-weight:800; font-family:'Montserrat',sans-serif; padding:3px 7px; text-transform:uppercase; flex-shrink:0; white-space:nowrap; }
+.lrs-active  { background:#EAF3DE; color:var(--green); }
+.lrs-pending { background:var(--gold-pale); color:#633806; }
+.lrs-inquiry { background:#EEF8FF; color:var(--blue); }
+.lrs-closed  { background:#f0f0f0; color:#666; }
+.lr-badge { background:var(--red); color:#fff; border-radius:10px; font-size:.48rem; font-weight:800; padding:2px 6px; min-width:16px; text-align:center; flex-shrink:0; font-family:'Montserrat',sans-serif; }
+.lr-actions { display:flex; gap:4px; flex-shrink:0; }
+.lr-btn { background:transparent; border:1.5px solid var(--border); font-family:'Montserrat',sans-serif; font-size:.48rem; font-weight:800; text-transform:uppercase; padding:4px 7px; cursor:pointer; color:var(--muted); transition:all .15s; white-space:nowrap; }
+.lr-btn:hover { border-color:var(--green); color:var(--green); }
+.lr-btn.primary { background:var(--green); color:#fff; border-color:var(--green); }
+.lr-btn.primary:hover { background:var(--green-dark); }
+
+/* ── INQUIRY ITEMS ── */
+.inquiry-item { display:flex; align-items:flex-start; gap:10px; padding:11px 15px; border-bottom:1px solid var(--border); transition:background .15s; cursor:pointer; }
+.inquiry-item:last-child { border-bottom:none; }
+.inquiry-item:hover { background:var(--off); }
+.inquiry-item.unread { background:#f0f8f2; }
+.inq-av { width:33px; height:33px; border-radius:50%; background:var(--green); display:flex; align-items:center; justify-content:center; color:#fff; font-family:'Montserrat',sans-serif; font-size:.56rem; font-weight:800; flex-shrink:0; margin-top:1px; }
+.inq-info { flex:1; min-width:0; }
+.inq-name { font-family:'Montserrat',sans-serif; font-size:.64rem; font-weight:800; color:var(--text); margin-bottom:1px; }
+.inq-prop { font-size:.57rem; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-bottom:2px; }
+.inq-msg  { font-size:.62rem; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.inquiry-item.unread .inq-msg { color:var(--text); font-weight:600; }
+.inq-meta { flex-shrink:0; text-align:right; }
+.inq-time { font-size:.52rem; color:var(--lt-muted); font-weight:600; white-space:nowrap; }
+.inq-dot  { width:7px; height:7px; border-radius:50%; background:var(--green); margin-top:5px; margin-left:auto; }
+
+/* ── SECTION HEADING ── */
+.sec-heading { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px; }
+.sec-heading-title { font-family:'Montserrat',sans-serif; font-size:.8rem; font-weight:900; text-transform:uppercase; color:var(--text); }
+.sec-heading-title span { color:var(--green); }
+
+/* ── TABS ── */
+.tab-row { display:flex; border-bottom:2px solid var(--border); overflow-x:auto; scrollbar-width:none; }
+.tab-row::-webkit-scrollbar { display:none; }
+.tab-btn { font-family:'Montserrat',sans-serif; font-size:.57rem; font-weight:800; text-transform:uppercase; letter-spacing:.05em; padding:10px 14px; background:none; border:none; border-bottom:3px solid transparent; margin-bottom:-2px; cursor:pointer; color:var(--muted); transition:color .2s, border-color .2s; white-space:nowrap; flex-shrink:0; }
+.tab-btn.active, .tab-btn:hover { color:var(--green); border-color:var(--green); }
+
+/* ── FORM ── */
+.form-body { padding:18px; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.form-group { display:flex; flex-direction:column; gap:5px; margin-bottom:12px; }
+.form-group label { font-family:'Montserrat',sans-serif; font-size:.5rem; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); }
+.form-group input, .form-group select, .form-group textarea { border:1.5px solid var(--border); padding:9px 11px; font-size:.81rem; color:var(--text); outline:none; background:var(--white); resize:vertical; transition:border-color .2s; font-family:'Open Sans',sans-serif; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:var(--green); }
+.form-group select { appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%235A6A5A' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 10px center; background-color:var(--white); padding-right:28px; }
+.amenity-row { display:flex; flex-wrap:wrap; gap:10px 20px; margin-bottom:14px; }
+.amenity-row label { display:flex; align-items:center; gap:6px; font-size:.74rem; cursor:pointer; }
+
+.photo-drop { border:2px dashed var(--border); padding:20px; text-align:center; cursor:pointer; transition:border-color .2s; margin-bottom:12px; position:relative; }
+.photo-drop:hover { border-color:var(--green); }
+.photo-drop input { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; }
+.photo-drop-icon { font-size:1.8rem; margin-bottom:6px; }
+.photo-drop-text { font-family:'Montserrat',sans-serif; font-size:.58rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.07em; }
+.photo-drop-sub  { font-size:.6rem; color:var(--lt-muted); margin-top:3px; }
+.photo-thumb-row { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+.photo-thumb { width:56px; height:56px; object-fit:cover; border:2px solid var(--green); }
+
+.btn-submit { background:var(--green); color:#fff; border:none; font-family:'Montserrat',sans-serif; font-size:.64rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; padding:11px 20px; cursor:pointer; transition:background .2s; }
+.btn-submit:hover { background:var(--green-dark); }
+.btn-secondary { background:transparent; color:var(--muted); border:1.5px solid var(--border); font-family:'Montserrat',sans-serif; font-size:.62rem; font-weight:700; text-transform:uppercase; padding:9px 16px; cursor:pointer; transition:all .2s; }
+.btn-secondary:hover { border-color:var(--green); color:var(--green); }
+.form-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:4px; }
+.form-note { margin-top:14px; padding:10px 12px; background:var(--gold-pale); border:1px solid rgba(200,146,10,.25); font-size:.68rem; color:#5A3E00; line-height:1.6; }
+
+/* ── PERFORMANCE ── */
+.perf-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:13px; margin-top:16px; }
+.perf-card { background:var(--white); border:1px solid var(--border); padding:15px; }
+.perf-lbl { font-family:'Montserrat',sans-serif; font-size:.5rem; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:var(--lt-muted); margin-bottom:6px; }
+.perf-val { font-family:'Montserrat',sans-serif; font-size:1.25rem; font-weight:900; color:var(--text); }
+.perf-track { height:6px; background:var(--border); margin-top:10px; }
+.perf-fill  { height:100%; background:var(--green); transition:width .6s ease; }
+
+/* ── BADGES ── */
+.ab-sales, .ab-lease, .ab-hosp, .ab-mgmt, .ab-inv { display:inline-block; font-family:'Montserrat',sans-serif; font-size:.45rem; font-weight:800; padding:2px 6px; text-transform:uppercase; letter-spacing:.06em; }
+.ab-sales { background:#EAF3DE; color:#1A5C35; }
+.ab-lease { background:#EEEEFF; color:#4A1A6A; }
+.ab-hosp  { background:#FFEEEE; color:#8B2020; }
+.ab-mgmt  { background:#EFF8FF; color:#1A4A8A; }
+.ab-inv   { background:var(--gold-pale); color:#633806; }
+
+/* ── COMING SOON ── */
+.coming-soon { padding:44px 22px; text-align:center; color:var(--lt-muted); }
+.coming-soon-icon  { font-size:2.2rem; margin-bottom:12px; }
+.coming-soon-title { font-family:'Montserrat',sans-serif; font-size:.74rem; font-weight:800; text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+
+/* ── MODAL ── */
+.modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.65); z-index:300; align-items:center; justify-content:center; padding:20px; }
+.modal-overlay.open { display:flex; }
+.modal { background:var(--white); width:100%; max-width:455px; max-height:90vh; overflow-y:auto; }
+.modal-head { background:var(--green); padding:14px 18px; display:flex; justify-content:space-between; align-items:center; }
+.modal-head-title { font-family:'Montserrat',sans-serif; font-size:.7rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:#fff; }
+.modal-close { background:none; border:none; color:rgba(255,255,255,.7); font-size:1.3rem; cursor:pointer; line-height:1; }
+.modal-close:hover { color:#fff; }
+.modal-body { padding:20px 18px; }
+.modal-msg  { background:var(--off); border:1px solid var(--border); padding:12px; margin-bottom:14px; font-size:.75rem; color:var(--muted); line-height:1.6; }
+.modal-actions { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+
+/* ── TOAST ── */
+#dash-toast { position:fixed; bottom:22px; right:22px; background:var(--green); color:#fff; padding:11px 17px; font-family:'Montserrat',sans-serif; font-size:.68rem; font-weight:700; z-index:9999; max-width:290px; box-shadow:0 4px 20px rgba(0,0,0,.2); opacity:0; transition:opacity .3s; pointer-events:none; line-height:1.5; }
+
+/* ── RESPONSIVE ── */
+@media (max-width:1200px) {
+  .stat-row { grid-template-columns:repeat(2,1fr); }
+  .two-col  { grid-template-columns:1fr; }
+  .perf-grid { grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:900px) {
+  .tb-search { display:none; }
+  .form-row  { grid-template-columns:1fr; }
+}
+@media (max-width:768px) {
+  .sidebar { transform:translateX(calc(-1 * var(--sb-w))); box-shadow:none; }
+  .sidebar.open { transform:translateX(0); box-shadow:4px 0 24px rgba(0,0,0,.28); }
+  .sb-overlay.open { display:block; }
+  .main-wrap { margin-left:0; }
+  .tb-hamburger { display:flex; }
+  .page-body { padding:14px; }
+  .stat-row { grid-template-columns:1fr 1fr; gap:10px; }
+  .perf-grid { grid-template-columns:1fr; }
+}
+@media (max-width:480px) {
+  .lr-price   { display:none; }
+  .lr-actions { display:none; }
+  .stat-row   { grid-template-columns:1fr 1fr; }
+  .wb-name    { font-size:.86rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="sb-overlay" id="sb-overlay" onclick="closeSidebar()"></div>
+
+<!-- ═══ SIDEBAR ═══ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sb-brand">
+    <span class="sb-brand-name">Ritzy Homes Ltd</span>
+    <span class="sb-brand-sub">Agent Portal · RC 1706261</span>
+  </div>
+  <div class="sb-agent">
+    <div class="sb-avatar">👤</div>
+    <div class="sb-agent-info">
+      <span class="sb-agent-name" id="sb-agent-name">Emeka Adeyemi</span>
+      <span class="sb-agent-role ab-sales" id="sb-agent-role"><span class="sb-online"></span>Sales Specialist</span>
+    </div>
+  </div>
+  <nav class="sb-nav">
+    <span class="sb-group-label">Main</span>
+    <button class="sb-link active" data-section="overview"     onclick="showSection('overview',this)"><span class="sb-icon">📊</span> Overview</button>
+    <button class="sb-link"        data-section="listings"     onclick="showSection('listings',this)"><span class="sb-icon">🏠</span> My Listings <span class="sb-badge">12</span></button>
+    <button class="sb-link"        data-section="add-listing"  onclick="showSection('add-listing',this)"><span class="sb-icon">➕</span> Add Listing</button>
+    <button class="sb-link"        data-section="inquiries"    onclick="showSection('inquiries',this)"><span class="sb-icon">💬</span> Inquiries <span class="sb-badge">7</span></button>
+    <span class="sb-group-label" style="margin-top:6px;">Management</span>
+    <button class="sb-link"        data-section="clients"      onclick="showSection('clients',this)"><span class="sb-icon">👥</span> Clients</button>
+    <button class="sb-link"        data-section="performance"  onclick="showSection('performance',this)"><span class="sb-icon">📈</span> Performance</button>
+    <button class="sb-link"        data-section="docs"         onclick="showSection('docs',this)"><span class="sb-icon">📄</span> Documents</button>
+    <span class="sb-group-label" style="margin-top:6px;">Settings</span>
+    <button class="sb-link"        data-section="profile"      onclick="showSection('profile',this)"><span class="sb-icon">⚙️</span> My Profile</button>
+  </nav>
+  <div class="sb-footer">
+    <a href="index.html" class="sb-footer-btn">🌐 Back to Website</a>
+    <button class="sb-footer-btn" onclick="handleLogout()">🚪 Logout</button>
+  </div>
+</aside>
+
+<!-- ═══ MAIN ═══ -->
+<div class="main-wrap">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <button class="tb-hamburger" onclick="openSidebar()">☰</button>
+      <div class="page-title" id="page-title">Dashboard <span>Overview</span></div>
+    </div>
+    <div class="topbar-right">
+      <input type="text" class="tb-search" placeholder="🔍 Search listings…">
+      <button class="tb-notif" onclick="toast('💬 You have 7 new inquiries')">🔔<div class="notif-dot"></div></button>
+      <div class="tb-user" onclick="showSection('profile',null)">
+        <div class="tb-avatar">👤</div>
+        <span class="tb-name" id="tb-agent-name">Emeka</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-body">
+
+    <!-- ─── OVERVIEW ─── -->
+    <section id="sec-overview">
+      <div class="welcome-banner">
+        <div><div class="wb-greeting">Good day,</div><div class="wb-name">Welcome back, <span id="wb-name">Emeka Adeyemi</span> 👋</div></div>
+        <button class="wb-btn" onclick="showSection('add-listing',null)">+ Add New Listing</button>
+      </div>
+      <div class="stat-row">
+        <div class="stat-card"><span class="stat-icon">🏠</span><div class="stat-num" id="s-listings">12</div><div class="stat-lbl">Active Listings</div><div class="stat-change">↑ 2 this month</div></div>
+        <div class="stat-card gold"><span class="stat-icon">💬</span><div class="stat-num" id="s-inquiries">34</div><div class="stat-lbl">Total Inquiries</div><div class="stat-change">↑ 8 this week</div></div>
+        <div class="stat-card blue"><span class="stat-icon">🤝</span><div class="stat-num" id="s-closed">5</div><div class="stat-lbl">Deals Closed</div><div class="stat-change">↑ 1 this month</div></div>
+        <div class="stat-card red"><span class="stat-icon">👁</span><div class="stat-num">1,248</div><div class="stat-lbl">Listing Views</div><div class="stat-change">↑ 14% vs last month</div></div>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-head"><span class="panel-title">🏠 Recent Listings</span><button class="panel-action" onclick="showSection('listings',null)">View All →</button></div>
+          <div class="listing-row"><div class="lr-img">🏛</div><div class="lr-info"><div class="lr-title">5-Bed Luxury Villa · Maitama</div><div class="lr-loc">📍 Old GRA, Maitama</div></div><div class="lr-price">₦420M</div><span class="lr-status lrs-active">Active</span><span class="lr-badge">4</span></div>
+          <div class="listing-row"><div class="lr-img">🏢</div><div class="lr-info"><div class="lr-title">3-Bed Flat · Wuse II</div><div class="lr-loc">📍 Wuse II, Abuja</div></div><div class="lr-price">₦8.5M/yr</div><span class="lr-status lrs-inquiry">3 Inquiries</span></div>
+          <div class="listing-row"><div class="lr-img">🌳</div><div class="lr-info"><div class="lr-title">Land 900sqm · C of O · Kado</div><div class="lr-loc">📍 Kado, Abuja FCT</div></div><div class="lr-price">₦48M</div><span class="lr-status lrs-active">Active</span></div>
+          <div class="listing-row"><div class="lr-img">🏠</div><div class="lr-info"><div class="lr-title">4-Bed Duplex · Life Camp</div><div class="lr-loc">📍 Life Camp, Abuja</div></div><div class="lr-price">₦95M</div><span class="lr-status lrs-pending">Pending</span></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><span class="panel-title">💬 New Inquiries</span><button class="panel-action" onclick="showSection('inquiries',null)">View All →</button></div>
+          <div class="inquiry-item unread" onclick="openInquiry('Amaka Okafor','5-Bed Villa · Maitama','Hi, I\'d like to arrange a viewing this weekend if possible.')"><div class="inq-av">AO</div><div class="inq-info"><div class="inq-name">Amaka Okafor</div><div class="inq-prop">5-Bed Villa · Maitama</div><div class="inq-msg">Hi, I'd like to arrange a viewing…</div></div><div class="inq-meta"><div class="inq-time">2m ago</div><div class="inq-dot"></div></div></div>
+          <div class="inquiry-item unread" onclick="openInquiry('Biodun Kamara','Land 900sqm · Kado','Is the C of O already processed and ready for transfer?')"><div class="inq-av">BK</div><div class="inq-info"><div class="inq-name">Biodun Kamara</div><div class="inq-prop">Land 900sqm · Kado</div><div class="inq-msg">Is the C of O already processed?</div></div><div class="inq-meta"><div class="inq-time">1h ago</div><div class="inq-dot"></div></div></div>
+          <div class="inquiry-item" onclick="openInquiry('Toluwase Ibrahim','3-Bed Flat · Wuse II','What is the earliest move-in date?')"><div class="inq-av">TI</div><div class="inq-info"><div class="inq-name">Toluwase Ibrahim</div><div class="inq-prop">3-Bed Flat · Wuse II</div><div class="inq-msg">What is the earliest move-in date?</div></div><div class="inq-meta"><div class="inq-time">Yesterday</div></div></div>
+          <div class="inquiry-item" onclick="openInquiry('Stella Chukwu','4-Bed Duplex · Life Camp','Can the price be negotiated slightly?')"><div class="inq-av">SC</div><div class="inq-info"><div class="inq-name">Stella Chukwu</div><div class="inq-prop">4-Bed Duplex · Life Camp</div><div class="inq-msg">Can the price be negotiated?</div></div><div class="inq-meta"><div class="inq-time">2 days ago</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── MY LISTINGS ─── -->
+    <section id="sec-listings" style="display:none;">
+      <div class="sec-heading">
+        <div class="sec-heading-title">My Listings <span>(12)</span></div>
+        <button class="wb-btn" style="background:var(--green);color:#fff;" onclick="showSection('add-listing',null)">+ Add New Listing</button>
+      </div>
+      <div class="tab-row">
+        <button class="tab-btn active" onclick="filterListings('all',this)">All (12)</button>
+        <button class="tab-btn" onclick="filterListings('active',this)">Active (8)</button>
+        <button class="tab-btn" onclick="filterListings('pending',this)">Pending (2)</button>
+        <button class="tab-btn" onclick="filterListings('closed',this)">Closed (2)</button>
+      </div>
+      <div class="panel" style="border-top:none;">
+        <div class="listing-row" data-status="active"><div class="lr-img">🏛</div><div class="lr-info"><div class="lr-title">5-Bed Luxury Villa with BQ</div><div class="lr-loc">📍 Old GRA, Maitama · Listed: 2 days ago</div></div><div class="lr-price">₦420M</div><span class="lr-status lrs-active">Active</span><span class="lr-badge">4</span><div class="lr-actions"><button class="lr-btn" onclick="toast('📝 Editing…')">Edit</button><button class="lr-btn primary" onclick="toast('💬 Messages…')">Msgs</button></div></div>
+        <div class="listing-row" data-status="active"><div class="lr-img">🏢</div><div class="lr-info"><div class="lr-title">3-Bed Luxury Flat · Wuse II</div><div class="lr-loc">📍 Wuse II, Abuja FCT · Listed: 3 days ago</div></div><div class="lr-price">₦8.5M/yr</div><span class="lr-status lrs-inquiry">3 Inquiries</span><div class="lr-actions"><button class="lr-btn" onclick="toast('📝 Editing…')">Edit</button><button class="lr-btn primary" onclick="toast('💬 Messages…')">Msgs</button></div></div>
+        <div class="listing-row" data-status="active"><div class="lr-img">🌳</div><div class="lr-info"><div class="lr-title">Land 900sqm · C of O · Kado</div><div class="lr-loc">📍 Kado, Abuja FCT · Listed: 1 week ago</div></div><div class="lr-price">₦48M</div><span class="lr-status lrs-active">Active</span><div class="lr-actions"><button class="lr-btn" onclick="toast('📝 Editing…')">Edit</button><button class="lr-btn primary" onclick="toast('💬 Messages…')">Msgs</button></div></div>
+        <div class="listing-row" data-status="pending"><div class="lr-img">🏠</div><div class="lr-info"><div class="lr-title">4-Bed Semi-Detached · Life Camp</div><div class="lr-loc">📍 Life Camp, Abuja · Awaiting review</div></div><div class="lr-price">₦95M</div><span class="lr-status lrs-pending">Pending</span><div class="lr-actions"><button class="lr-btn" onclick="toast('📝 Editing…')">Edit</button></div></div>
+        <div class="listing-row" data-status="active"><div class="lr-img">🏨</div><div class="lr-info"><div class="lr-title">Serviced Studio · Asokoro</div><div class="lr-loc">📍 Asokoro, Abuja · Short-Let</div></div><div class="lr-price">₦75K/night</div><span class="lr-status lrs-active">Active</span><span class="lr-badge">2</span><div class="lr-actions"><button class="lr-btn" onclick="toast('📝 Editing…')">Edit</button><button class="lr-btn primary" onclick="toast('💬 Messages…')">Msgs</button></div></div>
+        <div class="listing-row" data-status="closed"><div class="lr-img">🏛</div><div class="lr-info"><div class="lr-title">3-Bed Bungalow · Garki</div><div class="lr-loc">📍 Garki II, Abuja · Sold — March 2026</div></div><div class="lr-price">₦55M</div><span class="lr-status lrs-closed">Closed</span><div class="lr-actions"><button class="lr-btn" onclick="toast('📋 Viewing record…')">View</button></div></div>
+      </div>
+    </section>
+
+    <!-- ─── ADD LISTING ─── -->
+    <section id="sec-add-listing" style="display:none;">
+      <div class="sec-heading"><div class="sec-heading-title">➕ Add New <span>Property Listing</span></div></div>
+      <div class="panel">
+        <div class="panel-head"><span class="panel-title">Property Details</span></div>
+        <div class="form-body">
+          <div class="form-row">
+            <div class="form-group"><label>Property Title</label><input type="text" placeholder="e.g. 5-Bedroom Detached Villa with BQ"></div>
+            <div class="form-group"><label>Listing Type</label><select><option>For Sale</option><option>For Rent</option><option>Lease</option><option>Short-Let</option><option>Investment</option></select></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Property Type</label><select><option>Detached House</option><option>Semi-Detached</option><option>Flat / Apartment</option><option>Terraced Duplex</option><option>Office Space</option><option>Serviced Apartment</option><option>Land</option><option>Bungalow</option></select></div>
+            <div class="form-group"><label>FCT District</label><select><option>Maitama</option><option>Asokoro</option><option>Wuse II</option><option>Gwarinpa</option><option>Jabi</option><option>Garki</option><option>Katampe</option><option>Apo</option><option>Life Camp</option><option>Kado</option><option>Lugbe</option></select></div>
+          </div>
+          <div class="form-group"><label>Full Property Address</label><input type="text" placeholder="e.g. 24, Gana Street, Maitama, Abuja FCT"></div>
+          <div class="form-row">
+            <div class="form-group"><label>Asking Price (₦)</label><input type="text" placeholder="e.g. 150000000"></div>
+            <div class="form-group"><label>Price Period</label><select><option>One-Off (Sale / Land)</option><option>Per Year</option><option>Per Month</option><option>Per Night</option></select></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Bedrooms</label><select><option>Self Contain</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option><option>N/A (Land / Office)</option></select></div>
+            <div class="form-group"><label>Bathrooms</label><select><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Total Area (sqm)</label><input type="text" placeholder="e.g. 450"></div>
+            <div class="form-group"><label>Title Document</label><select><option>C of O</option><option>R of O</option><option>Deed of Assignment</option><option>Survey Plan Only</option><option>Allocation Letter</option></select></div>
+          </div>
+          <div class="form-group"><label>Amenities</label>
+            <div class="amenity-row">
+              <label><input type="checkbox"> Swimming Pool</label>
+              <label><input type="checkbox"> Generator / Full Power</label>
+              <label><input type="checkbox"> Boys Quarters</label>
+              <label><input type="checkbox"> 24hr Security</label>
+              <label><input type="checkbox"> Gym / Fitness</label>
+              <label><input type="checkbox"> Gated Estate</label>
+            </div>
+          </div>
+          <div class="form-group"><label>Property Description</label><textarea rows="4" placeholder="Describe the property — key features, condition, nearby landmarks, unique selling points…"></textarea></div>
+          <div class="form-group"><label>Property Photos (up to 6)</label>
+            <div class="photo-drop" onclick="this.querySelector('input').click()">
+              <input type="file" accept="image/*" multiple onchange="previewPhotos(this)">
+              <div class="photo-drop-icon">📷</div>
+              <div class="photo-drop-text">Click to select up to 6 photos</div>
+              <div class="photo-drop-sub">JPG, PNG or WEBP · Max 5MB each</div>
+            </div>
+            <div class="photo-thumb-row" id="photo-preview-row"></div>
+          </div>
+          <div class="form-actions">
+            <button class="btn-submit" onclick="submitListing()">✅ Submit for Review</button>
+            <button class="btn-secondary" onclick="toast('Draft saved!')">Save Draft</button>
+          </div>
+          <div class="form-note">⚠️ All listings are reviewed by Ritzy Homes management before going live. Title documents must be confirmed. Listings typically go live within 24 hours of verification.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── INQUIRIES ─── -->
+    <section id="sec-inquiries" style="display:none;">
+      <div class="sec-heading"><div class="sec-heading-title">💬 Inquiries <span>(34 Total · 7 Unread)</span></div></div>
+      <div class="panel">
+        <div class="panel-head"><span class="panel-title">All Inquiries</span></div>
+        <div class="inquiry-item unread" onclick="openInquiry('Amaka Okafor','5-Bed Villa · Maitama · ₦420M','Hi, I\'d like to arrange a viewing this weekend if possible. Is the property still available?')"><div class="inq-av">AO</div><div class="inq-info"><div class="inq-name">Amaka Okafor</div><div class="inq-prop">5-Bed Villa · Maitama · ₦420M</div><div class="inq-msg">Hi, I'd like to arrange a viewing this weekend…</div></div><div class="inq-meta"><div class="inq-time">2m ago</div><div class="inq-dot"></div></div></div>
+        <div class="inquiry-item unread" onclick="openInquiry('Biodun Kamara','Land 900sqm · Kado · ₦48M','Is the C of O already processed and ready for transfer?')"><div class="inq-av">BK</div><div class="inq-info"><div class="inq-name">Biodun Kamara</div><div class="inq-prop">Land 900sqm · Kado · ₦48M</div><div class="inq-msg">Is the C of O already processed?</div></div><div class="inq-meta"><div class="inq-time">1h ago</div><div class="inq-dot"></div></div></div>
+        <div class="inquiry-item" onclick="openInquiry('Toluwase Ibrahim','3-Bed Flat · Wuse II · ₦8.5M/yr','What is the earliest move-in date? Can I do a 6-month lease?')"><div class="inq-av">TI</div><div class="inq-info"><div class="inq-name">Toluwase Ibrahim</div><div class="inq-prop">3-Bed Flat · Wuse II · ₦8.5M/yr</div><div class="inq-msg">What is the earliest move-in date?</div></div><div class="inq-meta"><div class="inq-time">Yesterday</div></div></div>
+        <div class="inquiry-item" onclick="openInquiry('Stella Chukwu','4-Bed Duplex · Life Camp · ₦95M','Can the price be negotiated? My budget is ₦88M.')"><div class="inq-av">SC</div><div class="inq-info"><div class="inq-name">Stella Chukwu</div><div class="inq-prop">4-Bed Duplex · Life Camp · ₦95M</div><div class="inq-msg">Can the price be negotiated slightly?</div></div><div class="inq-meta"><div class="inq-time">2 days ago</div></div></div>
+        <div class="inquiry-item" onclick="openInquiry('Emeka Balogun','Serviced Studio · Asokoro','Is the studio available from April 10th to 17th?')"><div class="inq-av">EB</div><div class="inq-info"><div class="inq-name">Emeka Balogun</div><div class="inq-prop">Serviced Studio · Asokoro</div><div class="inq-msg">Is the studio available from April 10th to 17th?</div></div><div class="inq-meta"><div class="inq-time">3 days ago</div></div></div>
+      </div>
+    </section>
+
+    <!-- ─── PERFORMANCE ─── -->
+    <section id="sec-performance" style="display:none;">
+      <div class="sec-heading"><div class="sec-heading-title">📈 My <span>Performance</span></div></div>
+      <div class="stat-row">
+        <div class="stat-card"><span class="stat-icon">🏠</span><div class="stat-num">12</div><div class="stat-lbl">Active Listings</div></div>
+        <div class="stat-card gold"><span class="stat-icon">🤝</span><div class="stat-num">5</div><div class="stat-lbl">Deals Closed</div><div class="stat-change">↑ 1 this month</div></div>
+        <div class="stat-card blue"><span class="stat-icon">👁</span><div class="stat-num">1,248</div><div class="stat-lbl">Total Views</div><div class="stat-change">↑ 14%</div></div>
+        <div class="stat-card"><span class="stat-icon">⭐</span><div class="stat-num">4.9</div><div class="stat-lbl">Client Rating</div></div>
+      </div>
+      <div class="perf-grid">
+        <div class="perf-card"><div class="perf-lbl">Listings vs Monthly Target</div><div class="perf-val">12 / 15</div><div class="perf-track"><div class="perf-fill" style="width:80%"></div></div></div>
+        <div class="perf-card"><div class="perf-lbl">Inquiries Responded</div><div class="perf-val">27 / 34</div><div class="perf-track"><div class="perf-fill" style="width:79%;background:var(--gold)"></div></div></div>
+        <div class="perf-card"><div class="perf-lbl">Deals Closed This Month</div><div class="perf-val">1 / 3</div><div class="perf-track"><div class="perf-fill" style="width:33%;background:var(--blue)"></div></div></div>
+      </div>
+    </section>
+
+    <!-- ─── PROFILE ─── -->
+    <section id="sec-profile" style="display:none;">
+      <div class="sec-heading"><div class="sec-heading-title">⚙️ My <span>Profile</span></div></div>
+      <div class="panel">
+        <div class="panel-head"><span class="panel-title">Agent Information</span></div>
+        <div class="form-body">
+          <div class="form-row">
+            <div class="form-group"><label>Full Name</label><input type="text" value="Emeka Adeyemi"></div>
+            <div class="form-group"><label>Work Email</label><input type="email" value="emeka@ritzyhomesltd.com"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Phone Number</label><input type="tel" value="+234 813 847 1773"></div>
+            <div class="form-group"><label>WhatsApp Number</label><input type="tel" value="+234 813 847 1773"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Specialisation</label><select><option selected>Sales Specialist</option><option>Lease Specialist</option><option>Hospitality Lead</option><option>Property Manager</option><option>Investment Advisor</option></select></div>
+            <div class="form-group"><label>FCT Zones Covered</label><input type="text" value="Maitama, Asokoro, Wuse II"></div>
+          </div>
+          <div class="form-group"><label>Bio / Introduction</label><textarea rows="3">I am Emeka Adeyemi, a luxury property sales specialist at Ritzy Homes Ltd with over 8 years of experience across premium FCT districts.</textarea></div>
+          <div class="form-actions"><button class="btn-submit" onclick="toast('✅ Profile updated successfully!')">Save Changes</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── CLIENTS ─── -->
+    <section id="sec-clients" style="display:none;">
+      <div class="sec-heading"><div class="sec-heading-title">👥 Client <span>Management</span></div></div>
+      <div class="panel"><div class="coming-soon"><div class="coming-soon-icon">👥</div><div class="coming-soon-title">Coming Soon</div><div>Client records, contact history and deal tracking will be available here in a future update.</div></div></div>
+    </section>
+
+    <!-- ─── DOCUMENTS ─── -->
+    <section id="sec-docs" style="display:none;">
+      <div class="sec-heading"><div class="sec-heading-title">📄 <span>Documents</span></div></div>
+      <div class="panel"><div class="coming-soon"><div class="coming-soon-icon">📄</div><div class="coming-soon-title">Coming Soon</div><div>Upload and manage C of O, Deed of Assignment and other property documents here.</div></div></div>
+    </section>
+
+  </div><!-- /page-body -->
+</div><!-- /main-wrap -->
+
+<!-- INQUIRY REPLY MODAL -->
+<div class="modal-overlay" id="inquiry-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <span class="modal-head-title" id="inq-modal-title">💬 Reply to Inquiry</span>
+      <button class="modal-close" onclick="closeInquiryModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-msg" id="inq-modal-msg"></div>
+      <div class="form-group"><label>Your Reply</label><textarea rows="4" id="reply-text" placeholder="Type your reply here…"></textarea></div>
+      <div class="modal-actions">
+        <button class="btn-submit" onclick="sendReply()">Send Reply →</button>
+        <button onclick="openWhatsApp()" style="background:#25D366;color:#fff;border:none;padding:10px 14px;font-family:'Montserrat',sans-serif;font-size:.62rem;font-weight:800;text-transform:uppercase;cursor:pointer;white-space:nowrap;flex-shrink:0;">📱 WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="dash-toast"></div>
+
+<script>
+var AGENTS = {
+  'emeka@ritzyhomesltd.com':  {name:'Emeka Adeyemi',  short:'Emeka',  role:'Sales Specialist',   badge:'ab-sales', listings:12,inquiries:34,closed:5},
+  'fatima@ritzyhomesltd.com': {name:'Fatima Kama',    short:'Fatima', role:'Lease Specialist',   badge:'ab-lease', listings:9, inquiries:21,closed:3},
+  'ngozi@ritzyhomesltd.com':  {name:'Ngozi Kalu',     short:'Ngozi',  role:'Hospitality Lead',   badge:'ab-hosp',  listings:7, inquiries:18,closed:2},
+  'tunde@ritzyhomesltd.com':  {name:'Tunde Okafor',   short:'Tunde',  role:'Property Manager',   badge:'ab-mgmt',  listings:11,inquiries:28,closed:4},
+  'bola@ritzyhomesltd.com':   {name:'Bola Idris',     short:'Bola',   role:'Investment Advisor', badge:'ab-inv',   listings:8, inquiries:15,closed:3},
+  'chioma@ritzyhomesltd.com': {name:'Chioma Eze',     short:'Chioma', role:'Sales Specialist',   badge:'ab-sales', listings:6, inquiries:12,closed:2},
+};
+
+var ALL_SECS = ['overview','listings','add-listing','inquiries','clients','performance','docs','profile'];
+var TITLES = {
+  'overview':'Dashboard Overview','listings':'My Listings','add-listing':'Add New Listing',
+  'inquiries':'Inquiries & Messages','clients':'Client Management',
+  'performance':'My Performance','docs':'Documents','profile':'My Profile'
+};
+
+/* Load agent */
+(function(){
+  var email = sessionStorage.getItem('ritzy_agent_email') || 'emeka@ritzyhomesltd.com';
+  var a = AGENTS[email] || AGENTS['emeka@ritzyhomesltd.com'];
+  document.getElementById('sb-agent-name').textContent    = a.name;
+  document.getElementById('tb-agent-name').textContent    = a.short;
+  document.getElementById('wb-name').textContent          = a.name;
+  document.getElementById('s-listings').textContent       = a.listings;
+  document.getElementById('s-inquiries').textContent      = a.inquiries;
+  document.getElementById('s-closed').textContent         = a.closed;
+  var roleEl = document.getElementById('sb-agent-role');
+  roleEl.className = 'sb-agent-role ' + a.badge;
+  roleEl.innerHTML = '<span class="sb-online"></span>' + a.role;
+})();
+
+/* Section switching */
+function showSection(name, btn) {
+  ALL_SECS.forEach(function(s){
+    var el = document.getElementById('sec-' + s);
+    if (el) el.style.display = (s === name) ? '' : 'none';
+  });
+  document.querySelectorAll('.sb-link').forEach(function(l){ l.classList.remove('active'); });
+  if (btn) {
+    btn.classList.add('active');
+  } else {
+    var match = document.querySelector('.sb-link[data-section="' + name + '"]');
+    if (match) match.classList.add('active');
+  }
+  var t = TITLES[name] || name;
+  var words = t.split(' '), last = words.pop();
+  document.getElementById('page-title').innerHTML = words.join(' ') + (words.length ? ' ' : '') + '<span>' + last + '</span>';
+  closeSidebar();
+}
+
+/* Sidebar mobile */
+function openSidebar()  { document.getElementById('sidebar').classList.add('open'); document.getElementById('sb-overlay').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeSidebar() { document.getElementById('sidebar').classList.remove('open'); document.getElementById('sb-overlay').classList.remove('open'); document.body.style.overflow=''; }
+
+/* Listing filter */
+function filterListings(status, btn) {
+  document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  document.querySelectorAll('#sec-listings .listing-row').forEach(function(row){
+    row.style.display = (status==='all' || row.dataset.status===status) ? '' : 'none';
+  });
+}
+
+/* Inquiry modal */
+var currentInquiry = {};
+function openInquiry(name, prop, msg) {
+  currentInquiry = {name:name,prop:prop,msg:msg};
+  document.getElementById('inq-modal-title').textContent = '💬 Reply to ' + name;
+  document.getElementById('inq-modal-msg').innerHTML = '<strong>' + name + '</strong> · ' + prop + '<br><br>"' + msg + '"';
+  document.getElementById('inquiry-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeInquiryModal() {
+  document.getElementById('inquiry-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function sendReply() {
+  var txt = document.getElementById('reply-text').value.trim();
+  if (!txt) { toast('⚠️ Please type a reply first'); return; }
+  closeInquiryModal();
+  toast('✅ Reply sent to ' + currentInquiry.name + '!');
+  document.getElementById('reply-text').value = '';
+}
+document.addEventListener('click', function(e){ if (e.target.classList.contains('modal-overlay')) closeInquiryModal(); });
+document.addEventListener('keydown', function(e){ if (e.key==='Escape') closeInquiryModal(); });
+
+/* Photo preview */
+function previewPhotos(input) {
+  var row = document.getElementById('photo-preview-row');
+  row.innerHTML = '';
+  Array.from(input.files).slice(0,6).forEach(function(file){
+    var r = new FileReader();
+    r.onload = function(e){ var img=document.createElement('img'); img.className='photo-thumb'; img.src=e.target.result; row.appendChild(img); };
+    r.readAsDataURL(file);
+  });
+}
+
+/* Submit listing */
+function submitListing() {
+  toast('✅ Listing submitted! Management will verify within 24 hours.');
+  setTimeout(function(){ showSection('listings',null); }, 1800);
+}
+
+/* WhatsApp */
+function openWhatsApp() {
+  window.open('https://wa.me/2348138471773?text=' + encodeURIComponent('Hi, I am responding to your Ritzy Homes inquiry. '), '_blank');
+}
+
+/* Logout */
+function handleLogout() {
+  sessionStorage.removeItem('ritzy_agent_email');
+  sessionStorage.removeItem('ritzy_agent_name');
+  toast('👋 Logged out. Redirecting…');
+  setTimeout(function(){ window.location.href='index.html'; }, 1200);
+}
+
+/* Toast */
+var toastTimer;
+function toast(msg) {
+  var el = document.getElementById('dash-toast');
+  el.textContent = msg; el.style.opacity='1';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.style.opacity='0'; }, 3500);
+}
+</script>
+</body>
+</html>
